@@ -1,18 +1,16 @@
-# Projects 2026
+# Projects 2026 | প্রজেক্টসমূহ
 
 A collection of software projects, web applications and experiments by [Istiaque Ahmed Rohit](https://github.com/istiaque-ahmed-2026).
 
-## Project directory
+আমার তৈরি সফটওয়্যার, ওয়েব অ্যাপ ও পরীক্ষামূলক প্রজেক্টের সংগ্রহ।
 
-| Project | Overview | Technologies |
+## Project directory / প্রজেক্ট তালিকা
+
+| Project | Overview / পরিচিতি | Live Demo |
 | --- | --- | --- |
-| [🏠 Ghorer Hisab](./Ghorer-Hisab/) | Bengali monthly household expense calculator, shared expense splitting and PNG reports | React, JavaScript, HTML, CSS, localStorage |
+| [Ghorer Hisab / ঘরের হিসাব](./Ghorer-Hisab/) | Shared household expenses for four members. বাসার যৌথ খরচ ও ব্যক্তিগত বাসাভাড়ার হিসাব। | [Open app](https://ghorer-hisab-demo.vercel.app) |
+| [Countdown / কাউন্টডাউন](./Countdown/) | Event and deadline planner. গুরুত্বপূর্ণ ইভেন্ট ও কাজের বাকি সময়ের হিসাব। | [Open app](https://countdown-demo-kappa.vercel.app) |
 
-Select a project to explore its features, implementation, and instructions.
+Select a project for its bilingual overview, features, technology and usage instructions.
 
-### Featured project: Ghorer Hisab
-
-Manage monthly household expenses for four members, calculate individual rent and shared costs, and save monthly records locally.
-
-[Project overview](./Ghorer-Hisab/README.md) · [Application file](./Ghorer-Hisab/index.html) · [Live demo](https://ghorer-hisab-demo.vercel.app)
-
+প্রজেক্টের নামের ওপর ক্লিক করলে বাংলা ও ইংরেজিতে বিস্তারিত পরিচিতি এবং ব্যবহারবিধি পাওয়া যাবে।
