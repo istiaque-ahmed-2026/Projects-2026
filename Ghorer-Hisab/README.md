@@ -6,7 +6,7 @@ Ghorer Hisab simplifies monthly shared household expenses for four members. It a
 
 ## Live demo
 
-[Visit Ghorer Hisab](https://ghorer-hisab.vercel.app) (existing hosted version; availability and version not verified).
+[Visit Ghorer Hisab](https://ghorer-hisab-demo.vercel.app).
 
 ## Features
 
