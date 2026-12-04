@@ -10,6 +10,7 @@ A collection of software projects, web applications and experiments by [Istiaque
 | --- | --- | --- |
 | [Ghorer Hisab / ঘরের হিসাব](./Ghorer-Hisab/) | Shared household expenses for four members. বাসার যৌথ খরচ ও ব্যক্তিগত বাসাভাড়ার হিসাব। | [Open app](https://ghorer-hisab-demo.vercel.app) |
 | [Countdown / কাউন্টডাউন](./Countdown/) | Event and deadline planner. গুরুত্বপূর্ণ ইভেন্ট ও কাজের বাকি সময়ের হিসাব। | [Open app](https://countdown-demo-kappa.vercel.app) |
+| [Campus Connect / ক্যাম্পাস কানেক্ট](./Campus-Connect/) | Campus skill exchange and role-based demo dashboards. ক্যাম্পাসে দক্ষতা বিনিময় ও শেখার সেশন পরিচালনা। | [Open app](https://campus-connect-demo-orcin.vercel.app) |
 
 Select a project for its bilingual overview, features, technology and usage instructions.
 
