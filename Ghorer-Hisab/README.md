@@ -1,61 +1,49 @@
 # 🏠 Ghorer Hisab | ঘরের হিসাব
 
-**A Bengali household expense management web application.**
+**Shared Household Expense Calculator · যৌথ বাসার মাসিক খরচের হিসাব**
 
-Ghorer Hisab simplifies monthly shared household expenses for four members. It automatically divides common expenses and combines each member's share with their individual rent.
+[Live Demo / সরাসরি ব্যবহার করুন](https://ghorer-hisab-demo.vercel.app)
 
-## Live demo
+## Overview / পরিচিতি
 
-[Visit Ghorer Hisab](https://ghorer-hisab-demo.vercel.app).
+Ghorer Hisab helps four household members divide monthly shared expenses and calculate the total amount each person owes, including individual rent.
 
-## Features
+একই বাসায় থাকা চারজনের মাসিক যৌথ খরচ সমানভাবে ভাগ করা এবং প্রত্যেকের বাসাভাড়াসহ মোট প্রদেয় টাকা হিসাব করার ওয়েব অ্যাপ।
 
-- Add, edit and delete common household expenses.
-- Record additional expenses and notes.
-- Automatically divide shared costs among four members, with rounding adjustment.
-- Manage each member's name and individual rent.
-- Calculate individual payable amounts and the household grand total.
-- Save monthly records in browser localStorage and reopen previous saved months.
-- Start a new month using existing names and rent amounts, with shared expenses reset.
-- Export an expense report as a PNG image.
-- Bengali interface, BDT currency and Bengali numerals.
+## Features / সুবিধাসমূহ
 
-## How it works
-
-| Calculation | Formula |
+| English | বাংলা |
 | --- | --- |
-| Shared expenses | Listed expenses + additional expenses |
-| Member share | Shared expenses ÷ 4 (adjusted for rounding) |
-| Individual total | Individual rent + allocated share |
-| Grand total | All individual rents + shared expenses |
+| Add, edit and delete expenses; record extra costs and notes | খরচ যোগ, সম্পাদনা, মুছে ফেলা ও অতিরিক্ত খরচের নোট |
+| Automatic four-way expense split with rounding adjustment | চারজনের মধ্যে স্বয়ংক্রিয় খরচ ভাগ ও পয়সার সমন্বয় |
+| Individual rent and total payable amount | ব্যক্তিগত বাসাভাড়া ও মোট প্রদেয় টাকা |
+| Save and reopen monthly records; start a new month | মাসিক হিসাব সংরক্ষণ, পুরোনো হিসাব দেখা ও নতুন মাস শুরু |
+| Download expense reports as PNG | হিসাবের রিপোর্ট PNG ছবি হিসেবে ডাউনলোড |
+| Bengali interface and BDT currency | বাংলা ইন্টারফেস ও বাংলাদেশি টাকা |
 
-## Technology
+## How it works / হিসাবের নিয়ম
 
-React 19.2.6, JavaScript, HTML5, CSS3, Web Storage API and Canvas API.
+- Shared expenses / যৌথ খরচ = Listed expenses + extra expenses
+- Member share / একজনের ভাগ = Shared expenses ÷ 4 (with rounding adjustment)
+- Individual total / ব্যক্তিগত মোট = Rent + allocated share
+- Grand total / সর্বমোট = All rents + shared expenses
 
-This repository contains a standalone, bundled HTML build rather than the original unbundled React source tree. No package installation or build step is required to run the supplied file.
+## Technology / প্রযুক্তি
 
-## Run locally
+React 19.2.6, JavaScript, HTML5, CSS3, Web Storage API, Canvas API, Vercel.
 
-1. Download [index.html](index.html) using GitHub's Download raw file option.
-2. Open it in a modern browser.
-3. Replace the sample values with your own information and click the save button.
+## Getting started / ব্যবহার
 
-Alternatively, serve the folder using a local static web server.
+Open the live demo or download [index.html](index.html) and open it in a modern browser. Replace the sample values and save your monthly record. No build step or account is required.
 
-## Data and privacy
+লাইভ ডেমো অথবা HTML ফাইল ব্রাউজারে খুলুন। নমুনা তথ্য পরিবর্তন করে নিজের হিসাব লিখুন ও সেভ করুন।
 
-The public build contains fictional member labels and illustrative expense amounts instead of the original private records. Saved data stays in the current browser's localStorage; the app does not provide an account system or cloud synchronization. Clearing browser storage may remove saved records. LocalStorage is not encrypted storage. Avoid entering sensitive information on shared devices.
+## Data & limitations / তথ্য ও সীমাবদ্ধতা
 
-## Project structure
+The public build uses fictional member labels and sample expenses. Records stay in browser localStorage, without cloud sync or encryption. Clearing browser data may remove saved records. This is a standalone bundled HTML build, not the unbundled React source tree.
 
-```text
-Ghorer-Hisab/
-├── index.html    # Standalone runnable application
-└── README.md     # Project overview and usage
-```
+পাবলিক ডেমোতে নমুনা তথ্য রয়েছে। হিসাব ব্রাউজারে সংরক্ষিত হয়, ক্লাউডে সিঙ্ক বা এনক্রিপশন হয় না। ব্রাউজারের ডেটা মুছে ফেললে হিসাব হারাতে পারে।
 
 ## Developer
 
 [Istiaque Ahmed Rohit](https://github.com/istiaque-ahmed-2026)
-
