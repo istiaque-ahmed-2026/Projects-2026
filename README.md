@@ -14,5 +14,5 @@ Select a project to explore its features, implementation, and instructions.
 
 Manage monthly household expenses for four members, calculate individual rent and shared costs, and save monthly records locally.
 
-[Project overview](./Ghorer-Hisab/README.md) · [Application file](./Ghorer-Hisab/index.html) · [Existing live demo](https://ghorer-hisab.vercel.app)
+[Project overview](./Ghorer-Hisab/README.md) · [Application file](./Ghorer-Hisab/index.html) · [Live demo](https://ghorer-hisab-demo.vercel.app)
 
