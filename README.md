@@ -1,17 +1,29 @@
 # Projects 2026 | প্রজেক্টসমূহ
 
-A collection of software projects, web applications and experiments by [Istiaque Ahmed Rohit](https://github.com/istiaque-ahmed-2026).
+A portfolio of practical software, web applications and experiments by [Istiaque Ahmed](https://github.com/istiaque-ahmed-2026). Each project lives in its own folder, without category divisions.
 
-আমার তৈরি সফটওয়্যার, ওয়েব অ্যাপ ও পরীক্ষামূলক প্রজেক্টের সংগ্রহ।
+আমার তৈরি প্রজেক্টগুলোর সংগ্রহ। প্রতিটি প্রজেক্ট আলাদা ফোল্ডারে রাখা হয়েছে।
 
 ## Project directory / প্রজেক্ট তালিকা
 
-| Project | Overview / পরিচিতি | Live Demo |
-| --- | --- | --- |
-| [Ghorer Hisab / ঘরের হিসাব](./Ghorer-Hisab/) | Shared household expenses for four members. বাসার যৌথ খরচ ও ব্যক্তিগত বাসাভাড়ার হিসাব। | [Open app](https://ghorer-hisab-demo.vercel.app) |
-| [Countdown / কাউন্টডাউন](./Countdown/) | Event and deadline planner. গুরুত্বপূর্ণ ইভেন্ট ও কাজের বাকি সময়ের হিসাব। | [Open app](https://countdown-demo-kappa.vercel.app) |
-| [Campus Connect / ক্যাম্পাস কানেক্ট](./Campus-Connect/) | Campus skill exchange and role-based demo dashboards. ক্যাম্পাসে দক্ষতা বিনিময় ও শেখার সেশন পরিচালনা। | [Open app](https://campus-connect-demo-orcin.vercel.app) |
+| Project | Overview / পরিচিতি | Technology | Demo |
+| --- | --- | --- | --- |
+| [Ghorer Hisab / ঘরের হিসাব](./Ghorer-Hisab/) | Shared household expenses and individual rent · যৌথ খরচের হিসাব | React, JavaScript, HTML, CSS | [Live Demo](https://ghorer-hisab-demo.vercel.app) |
+| [Countdown / কাউন্টডাউন](./Countdown/) | Event planner and deadline tracker · ইভেন্ট ও সময়সীমা ট্র্যাকার | HTML, CSS, JavaScript | [Live Demo](https://countdown-demo-kappa.vercel.app) |
+| [Campus Connect / ক্যাম্পাস কানেক্ট](./Campus-Connect/) | Campus skill exchange and role-based demo · ক্যাম্পাসে দক্ষতা বিনিময় | HTML, CSS, JavaScript; original PHP/MySQL | [Live Demo](https://campus-connect-demo-orcin.vercel.app) |
 
-Select a project for its bilingual overview, features, technology and usage instructions.
+## Explore each project / বিস্তারিত দেখুন
 
-প্রজেক্টের নামের ওপর ক্লিক করলে বাংলা ও ইংরেজিতে বিস্তারিত পরিচিতি এবং ব্যবহারবিধি পাওয়া যাবে।
+- **Ghorer Hisab:** Expense splitting, monthly records and downloadable reports. হিসাব ভাগ, মাসিক রেকর্ড ও রিপোর্ট।
+- **Countdown:** Live countdowns, recurring events, calendar views and backups. কাউন্টডাউন, ক্যালেন্ডার ও ব্যাকআপ।
+- **Campus Connect:** Student, Teacher and Admin demo roles; learning requests and session management. শিক্ষার্থী, শিক্ষক ও অ্যাডমিন ডেমো।
+
+Open the project README for features, setup instructions and limitations. The published demos are standalone browser builds and use local storage, not a shared cloud database. Campus Connect's demo roles are not production authentication.
+
+## Project documentation standard / প্রজেক্ট সংরক্ষণের নিয়ম
+
+Each new project will have an individual folder and a README describing its purpose, features or methodology, technologies, setup, limitations and verified results where applicable. A live demo link will be shown only if available. Do not upload real personal records, passwords, API keys or restricted datasets.
+
+প্রতিটি নতুন প্রজেক্টের জন্য আলাদা ফোল্ডার, প্রয়োজনীয় কোড ও বাংলা-ইংরেজি Documentation রাখা হবে। কোনো ডেমো না থাকলে ডেমো লিংক যোগ করা হবে না।
+
+[Back to GitHub profile](https://github.com/istiaque-ahmed-2026)
