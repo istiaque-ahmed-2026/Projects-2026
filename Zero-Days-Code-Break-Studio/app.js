@@ -119,7 +119,7 @@
   $("undo").onclick=()=>{if(!undo)return;s=Core.settle(undo,Date.now());undo=null;$("undo").disabled=true;syncFields();save();render();note("Previous timer state restored.")};
   $("toggle").onclick=toggle;$("reset").onclick=reset;$("hide").onclick=hide;$("show").onclick=hide;$("full").onclick=full;
   document.addEventListener("fullscreenchange",render);
-  document.addEventListener("keydown",e=>{if(viewer||e.repeat||e.ctrlKey||e.metaKey||e.altKey||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName))return;const k=e.key.toLowerCase();if(k===" "&&document.activeElement?.tagName!=="BUTTON"){e.preventDefault();toggle()}if(k==="r")reset();if(k==="h")hide();if(k==="f")full()});
+  document.addEventListener("keydown",e=>{if(viewer||(token&&(!studioSync||!studioSync.isReady()))||e.repeat||e.ctrlKey||e.metaKey||e.altKey||["INPUT","SELECT","TEXTAREA"].includes(document.activeElement?.tagName))return;const k=e.key.toLowerCase();if(k===" "&&document.activeElement?.tagName!=="BUTTON"){e.preventDefault();toggle()}if(k==="r")reset();if(k==="h")hide();if(k==="f")full()});
   document.addEventListener("visibilitychange",()=>{render();if(!viewer)void updateWake();void studioSync.poll()});window.addEventListener("storage",()=>studioSync.localRead());
   if(viewer||token)void studioSync.poll();if(!viewer&&!token)render();else if(!viewer)applyDesign();setInterval(()=>{if(!viewer&&token&&!studioSync.isReady())return;render()},200);setInterval(()=>void studioSync.poll(),token?800:400);
 })();

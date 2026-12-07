@@ -182,3 +182,8 @@ Phase 3 checks: 34 passed (pure logic, source syntax, structural and mocked sync
 - authenticated relay adapter round trip (mock transport)
 
 Caveats: private relay source is staged, not deployed or configured; real OBS, trusted TLS mobile connection, browser visual rendering and physical screen sizing remain untested. Static local sync trusts same-origin browser storage; no shared-cloud access. Production remains unchanged. Phase 1 timer-core and Phase 2 brand module unchanged. See RELAY-SETUP.md.
+
+### Phase 3 post-commit verification
+- 16 additional simulated DOM and repository integrity assertions passed: unchanged main, correct branch commit, unchanged Phase 1 core and Phase 2 brand module, dashboard initialization, theme application, vertical output, logo toggle, existing mode/timer start, saved profile, viewer state recovery, letterboxing, viewer keyboard guard, overlay synchronization, pause synchronization and viewer non-mutation of the host snapshot.
+- Added a disconnected-relay keyboard guard; source syntax and guard presence verified. A controller cannot use timer shortcuts before its authenticated relay connection is ready.
+- The browser test harness required URL/URLSearchParams stand-ins because the development isolate lacks those browser APIs; no actual browser rendering or real network/OBS session was tested. The optional relay transport was mocked, and real TLS/mobile setup is still pending. No production deployment or release was performed.
