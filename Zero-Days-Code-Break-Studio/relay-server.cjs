@@ -8,8 +8,8 @@ if(!tls&&!["127.0.0.1","::1","localhost"].includes(host))throw Error("Non-loopba
 if(!/^[a-zA-Z0-9.:-]+$/.test(host))throw Error("Invalid host");
 const owner=crypto.randomBytes(32).toString("hex"),reader=crypto.randomBytes(32).toString("hex");
 const equal=(a,b)=>typeof a==="string"&&a.length===b.length&&crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));
-const gate=createRelayGate(owner,reader,equal);
-const allowed=new Set(["index.html","broadcast.html","timer-core.js","brand.js","design.js","sync.js","app.js","studio.css","extras.js","extras.css","pwa.js","sw.js","manifest.webmanifest","icon-192.png","icon-512.png"]);
+const vm=require("node:vm");const schema=vm.runInNewContext(["timer-core.js","brand.js","design.js","sync.js"].map(n=>fs.readFileSync(path.join(__dirname,n),"utf8")).join("\n")+"\nSyncSchema",{Intl,Date},{timeout:1000});const gate=createRelayGate(owner,reader,equal,x=>schema.normalize(x,Date.now()));
+const allowed=new Set(["index.html","broadcast.html","quality.js","timer-core.js","brand.js","design.js","sync.js","app.js","studio.css","extras.js","extras.css","pwa.js","sw.js","manifest.webmanifest","icon-192.png","icon-512.png"]);
 const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webmanifest":"application/manifest+json",".png":"image/png"};
 const authority=host.includes(":")?"["+host+"]":host,origin=(tls?"https":"http")+"://"+authority+":"+port;
 function headers(res){res.setHeader("Cache-Control","no-store");res.setHeader("Referrer-Policy","no-referrer");res.setHeader("X-Content-Type-Options","nosniff");res.setHeader("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://yt3.ggpht.com https://i.ytimg.com; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'");}

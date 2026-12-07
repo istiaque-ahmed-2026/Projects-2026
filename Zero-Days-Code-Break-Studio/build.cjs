@@ -1,0 +1,2 @@
+"use strict";
+require("./tests.cjs");const fs=require("node:fs"),path=require("node:path");const out=path.join(__dirname,"dist");fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});for(const file of ["index.html","broadcast.html","quality.js","timer-core.js","brand.js","design.js","sync.js","extras.js","app.js","studio.css","extras.css","pwa.js","sw.js","manifest.webmanifest","icon-192.png","icon-512.png"])fs.copyFileSync(path.join(__dirname,file),path.join(out,file));console.log("Validated static release directory: dist/");

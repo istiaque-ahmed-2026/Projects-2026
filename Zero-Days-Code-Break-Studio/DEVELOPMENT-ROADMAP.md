@@ -263,3 +263,96 @@ Limitations: Audio requires user activation and is host-tab-only; browser autopl
 - zero volume chime guard
 - patched adapter syntax
 Actual audio playback, PWA install prompt, service worker cache and device-level performance still require real-browser QA. No production deployment performed.
+
+## Phase 5 release candidate
+91. Responsive refinements (browser test pending).
+92. Custom keyboard shortcuts with persistence and backup.
+93. Input, restore, history and backup validation hardened.
+94. Relay state validation and fail-closed invalid access keys; separate keys retained.
+95. Dependency-free regression runner and static build.
+96. Playwright cross-browser runner authored; execution pending.
+97. Modular quality utilities and allowlisted public build output.
+98. Vercel configuration and integration instructions; automatic Git linking not enabled.
+99. Changelog and V1.0 immutable commit.
+100. Portfolio update gated on release.
+
+Executed 61 pure regression assertions and 16 syntax/DOM checks in the development isolate:
+- clock 12:00 AM
+- clock 01:00 AM
+- clock 12:00 PM
+- clock 01:00 PM
+- midnight 24h
+- date rollover
+- return across midnight
+- duration range
+- absolute deadline
+- pause
+- resume
+- add time
+- expiry
+- refresh
+- invalid restore
+- corrupt future end rejected
+- ten modes
+- copy break
+- copy rest
+- copy study
+- copy meal
+- copy away
+- copy starting
+- copy technical
+- copy returning
+- copy ending
+- copy custom
+- starting is truthful
+- QR paths
+- six themes
+- five sizes
+- vertical fit
+- invalid image
+- invalid CSS accent
+- performance prefs
+- profiles dedupe
+- snapshot deadline
+- array rejected
+- bad timer denied
+- token validation
+- unauthorized read
+- reader write denied
+- malformed authorized write denied
+- valid write
+- read
+- conflict
+- silent by default
+- 3 original chimes
+- alert once
+- zero input clamped
+- midnight split pause excluded
+- CSV injection neutralized
+- history valid
+- backup omits deadline
+- backup roundtrip
+- malformed backup denied
+- custom key
+- input protected
+- modifier protected
+- duplicate fallback
+- bad time field rejected
+- index.html DOM checks
+- broadcast.html DOM checks
+- app.js syntax
+- timer-core.js syntax
+- brand.js syntax
+- design.js syntax
+- sync.js syntax
+- extras.js syntax
+- relay-gate.cjs syntax
+- relay-server.cjs syntax
+- sw.js syntax
+- pwa.js syntax
+- quality.js syntax
+- tests.cjs syntax
+- build.cjs syntax
+- browser-tests.cjs syntax
+
+Real browser, audio, install/offline, OBS and mobile relay remain unverified. No production deployment performed by this commit. See RELEASE-CHECKLIST.md.

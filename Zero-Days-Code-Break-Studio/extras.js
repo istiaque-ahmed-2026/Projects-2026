@@ -3,7 +3,7 @@ function createExtras(Core,Brand,Design){
  const MAX=200,DAY=86400000,OFFSET=21600000;
  const sounds={soft:[523.25,659.25,783.99],digital:[660,880,660],gentle:[392,523.25]};
  const prefs=(x={})=>({sound:Object.hasOwn(sounds,x.sound)?x.sound:"soft",volume:typeof x.volume==="number"&&Number.isFinite(x.volume)?Math.min(1,Math.max(0,x.volume)):.35,mute:x.mute!==false,reminder:x.reminder!==false,completion:x.completion!==false,musicVolume:typeof x.musicVolume==="number"&&Number.isFinite(x.musicVolume)?Math.min(1,Math.max(0,x.musicVolume)):.15,name:typeof x.name==="string"?x.name.slice(0,60):"",group:Number.isSafeInteger(x.group)&&x.group>0?x.group:0});
- const validTime=x=>Number.isSafeInteger(x)&&x>0&&x<8640000000000000;
+ const validTime=x=>Number.isSafeInteger(x)&&x>0&&x<4102444800000;
  const dayKey=t=>new Date(t+OFFSET).toISOString().slice(0,10);
  const nextDay=t=>(Math.floor((t+OFFSET)/DAY)+1)*DAY-OFFSET;
  const blank=()=>({rows:[],last:null});
@@ -22,7 +22,7 @@ function createExtras(Core,Brand,Design){
   if(old&&previous.end!==null&&now>=previous.at){
    let until=Math.min(now,previous.end);
    if(id===previous.id&&s.end===null&&s.completed===null)until=Math.min(until,previous.end-s.remaining);
-   let from=previous.at;while(from<until){const end=Math.min(until,nextDay(from)),day=dayKey(from);old.days[day]=Math.min(DAY,(old.days[day]||0)+end-from);from=end}
+   let from=Math.max(previous.at,until-Core.MAX);while(from<until){const end=Math.min(until,nextDay(from)),day=dayKey(from);old.days[day]=Math.min(DAY,(old.days[day]||0)+end-from);from=end}
   }
   if(old&&old.id!==id&&old.status!=="completed")old.status="stopped";
   if(!id){ledger.last=null;return ledger}
@@ -40,7 +40,7 @@ function createExtras(Core,Brand,Design){
  const csvCell=v=>'"'+String(v).replace(/^[\s\u0000-\u001f]*[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
  const csv=ledger=>["Started (ISO UTC),Session name,Stream group,Status,Observed active seconds",...ledger.rows.map(r=>[new Date(r.id).toISOString(),r.name,r.group,r.status,Math.round(total(r)/1000)].map(csvCell).join(","))].join("\r\n");
  const backup=(s,p,d,profiles,a)=>({format:"zdc-settings",schema:1,timer:{total:s.total,hour12:s.hour12,overtime:s.overtime,presets:s.presets},brand:Brand.normalize(p),design:Design.normalize(d),profiles:Design.profiles(profiles),audio:prefs({...a,group:0,name:""})});
- function parseBackup(x){if(!x||x.format!=="zdc-settings"||x.schema!==1||!x.timer||!Core.valid(x.timer.total)||!x.brand||!x.design||!x.audio||!Array.isArray(x.profiles))return null;return backup(Core.restore({...Core.initial(),...x.timer,end:null,started:null,completed:null,remaining:x.timer.total},Date.now()),x.brand,x.design,x.profiles,x.audio)}
+ function parseBackup(x){if(!x||x.format!=="zdc-settings"||x.schema!==1||!x.timer||!Core.valid(x.timer.total)||!x.brand||typeof x.brand!=="object"||Array.isArray(x.brand)||!x.design||typeof x.design!=="object"||Array.isArray(x.design)||!x.audio||typeof x.audio!=="object"||Array.isArray(x.audio)||!Array.isArray(x.profiles))return null;return backup(Core.restore({...Core.initial(),...x.timer,end:null,started:null,completed:null,remaining:x.timer.total},Date.now()),x.brand,x.design,x.profiles,x.audio)}
  function alerts(previous,s,now){
   if(!s.started||previous.id!==s.started)return {id:s.started,remaining:Core.left(s,now),end:s.end,completed:s.completed,events:[]};
   const rem=Core.left(s,now),events=[];

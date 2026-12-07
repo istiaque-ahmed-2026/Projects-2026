@@ -1,5 +1,5 @@
 /* Static shell only: never intercept auth, relay API, media, external requests or other apps. */
-const CACHE="zdc-break-studio-shell-v4-dev-1",PREFIX="zdc-break-studio-shell-",ASSETS=["index.html","broadcast.html","timer-core.js","brand.js","design.js","sync.js","app.js","studio.css","extras.js","extras.css","pwa.js","manifest.webmanifest","icon-192.png","icon-512.png"];
+const CACHE="zdc-break-studio-shell-v5-rc1",PREFIX="zdc-break-studio-shell-",ASSETS=["index.html","broadcast.html","quality.js","timer-core.js","brand.js","design.js","sync.js","app.js","studio.css","extras.js","extras.css","pwa.js","manifest.webmanifest","icon-192.png","icon-512.png"];
 const scope=new URL(self.registration.scope),urls=new Set(ASSETS.map(p=>new URL(p,scope).href)),home=new URL("index.html",scope).href;
 self.addEventListener("install",event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([...urls].map(url=>new Request(url,{cache:"reload",credentials:"same-origin"})));})()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
