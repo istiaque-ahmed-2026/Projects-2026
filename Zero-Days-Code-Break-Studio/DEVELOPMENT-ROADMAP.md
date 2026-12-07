@@ -115,3 +115,10 @@ Phase 2 verification: 28 pure logic and source-structure assertions passed:
 - Phase 1 timer control anchors preserved
 
 Metadata source: vidIQ public channel and video lookup, 2026-12-08. Links from existing portfolio repository. QR matrices generated with Python qrcode (error correction M, 33 modules, four-module quiet zone). Branding preferences are browser-local and independent of the unchanged timer-core.js. Remote avatar and thumbnail URLs may fail or change; fallbacks are provided. Statistics are a snapshot, not live. All personal branding and promotions except the channel avatar are off by default. Bangla/mixed mode translates broadcast and main control labels; secondary branding settings remain bilingual/English. Full visual, browser, QR camera and OBS tests remain pending final QA. No deployment, release or main branch change at this checkpoint.
+
+### Phase 2 post-commit verification
+- All three JavaScript source files parse successfully.
+- OpenCV decoded both locally generated QR matrices to the intended YouTube channel and portfolio URLs (2 checks).
+- The actual committed scripts passed 12 simulated-DOM integration assertions: initialization, ten modes, study mode, Bangla copy, custom headline/subtitle, featured video, QR card, dated statistics, plain-text announcement, ending mode, timer start/pause and independent branding persistence.
+- Phase 1 timer core blob remains unchanged; main remains at the original production source commit.
+- These checks do not substitute for real browser rendering, camera scanning or OBS integration tests.
