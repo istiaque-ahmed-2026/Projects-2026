@@ -122,3 +122,63 @@ Metadata source: vidIQ public channel and video lookup, 2026-12-08. Links from e
 - The actual committed scripts passed 12 simulated-DOM integration assertions: initialization, ten modes, study mode, Bangla copy, custom headline/subtitle, featured video, QR card, dated statistics, plain-text announcement, ending mode, timer start/pause and independent branding persistence.
 - Phase 1 timer core blob remains unchanged; main remains at the original production source commit.
 - These checks do not substitute for real browser rendering, camera scanning or OBS integration tests.
+
+## Phase 3 implementation inventory
+53. Separate control dashboard and read-only broadcast document
+54. Dedicated broadcast.html view
+55. Copy read-only OBS Browser Source URL
+56. Same-origin state synchronization + optional authenticated relay polling
+57. Optional mobile controller via private TLS relay (setup and real-device verification pending)
+58. Full HD 1920 × 1080 output profile
+59. 1440p and 4K output profiles
+60. Vertical 1080 × 1920 profile
+61. Transparent overlay broadcast profile
+62. Live iframe preview
+63. Local/relay snapshot recovery on reload (relay restart clears in-memory session)
+64. Six named themes
+65. Validated custom accent picker
+66. Grid, neural, terminal, abstract and image backgrounds
+67. Animation speed setting
+68. Glow intensity setting
+69. Local raster image upload with size limit
+70. Timer font and size
+71. Named local theme profiles
+72. Individual logo, clock, timer, social and progress visibility
+
+Phase 3 checks: 34 passed (pure logic, source syntax, structural and mocked synchronization):
+- six themes
+- five output profiles
+- invalid accent denied
+- invalid image denied
+- oversized image rejected
+- valid raster image schema
+- range clamping
+- unknown enum rejected
+- layout toggles persist
+- saved profiles bounded and deduped
+- 16:9 fit
+- vertical fit
+- vertical letterbox
+- snapshot restores deadline
+- invalid timer state rejected
+- token format validation
+- unknown read denied
+- reader cannot write
+- controller writes
+- read-only gets current state
+- stale write conflict
+- malformed state denied
+- broadcast inert controls
+- script dependency order
+- no duplicate IDs
+- all app ID references exist
+- design syntax
+- sync syntax
+- app syntax
+- relay-gate syntax
+- relay-server syntax
+- local viewer receives controller state
+- viewer cannot publish
+- authenticated relay adapter round trip (mock transport)
+
+Caveats: private relay source is staged, not deployed or configured; real OBS, trusted TLS mobile connection, browser visual rendering and physical screen sizing remain untested. Static local sync trusts same-origin browser storage; no shared-cloud access. Production remains unchanged. Phase 1 timer-core and Phase 2 brand module unchanged. See RELAY-SETUP.md.
