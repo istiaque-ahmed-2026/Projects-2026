@@ -240,3 +240,26 @@ Phase 4 checks: 29 passed (pure logic, syntax and source structure):
 - PWA syntax
 
 Limitations: Audio requires user activation and is host-tab-only; browser autoplay restrictions apply. Music is local and not included in OBS viewer synchronization. History measures observed active intervals on one controller, not a cross-device audit; local storage limits, offline relay changes, timer changes between observations and multi-controller use can affect accuracy. Backups include selected background images; no secrets/history/media included. PWA install and actual offline service-worker behavior require browser testing; remote YouTube media and relay are not cached. Performance improvements are implemented but not benchmarked. No production deploy. Timer core, brand, sync modules unchanged.
+
+### Phase 4 post-commit integration
+19 additional simulated-DOM/repository checks passed after fixing the immediate session counter update and idle history writes, and adding a zero-volume chime guard:
+- main unchanged
+- phase 4 head verified
+- phase 1 core unchanged
+- phase 2 branding unchanged
+- phase 3 sync unchanged
+- dashboard initializes with silent mode
+- new session counter immediately updates
+- active daily time updates
+- paused time excluded
+- completion recorded and screen updated
+- audio settings persisted
+- performance flags applied
+- broadcast inherits design, performance and prior mode
+- viewer does not register audio controls
+- viewer keeps local history untouched
+- valid backup restores existing presets and design
+- manifest has valid declared icon sizes
+- zero volume chime guard
+- patched adapter syntax
+Actual audio playback, PWA install prompt, service worker cache and device-level performance still require real-browser QA. No production deployment performed.
