@@ -187,3 +187,56 @@ Caveats: private relay source is staged, not deployed or configured; real OBS, t
 - 16 additional simulated DOM and repository integrity assertions passed: unchanged main, correct branch commit, unchanged Phase 1 core and Phase 2 brand module, dashboard initialization, theme application, vertical output, logo toggle, existing mode/timer start, saved profile, viewer state recovery, letterboxing, viewer keyboard guard, overlay synchronization, pause synchronization and viewer non-mutation of the host snapshot.
 - Added a disconnected-relay keyboard guard; source syntax and guard presence verified. A controller cannot use timer shortcuts before its authenticated relay connection is ready.
 - The browser test harness required URL/URLSearchParams stand-ins because the development isolate lacks those browser APIs; no actual browser rendering or real network/OBS session was tested. The optional relay transport was mocked, and real TLS/mobile setup is still pending. No production deployment or release was performed.
+
+## Phase 4 implementation inventory
+73. Completion chime, opt-in host audio
+74. One-minute threshold reminder
+75. Three original synthesized chimes
+76. Notification and music volume
+77. Silent mode default
+78. User-selected local music with explicit playback
+79. Completion display retained; no false claim live has resumed
+80. Local observed session history (200 records)
+81. Dhaka daily active time split at midnight
+82. Stream group counter
+83. Custom break name
+84. CSV and JSON history export
+85. Total/completed/average dashboard metrics
+86. Validated settings backup and restore (excludes live timer, keys, history and music)
+87. Low-resource animation and render mode
+88. Explicit reduced motion plus OS preference
+89. Installable manifest and original PNG icons
+90. Allowlisted offline application shell cache
+
+Phase 4 checks: 29 passed (pure logic, syntax and source structure):
+- silent by default
+- three original chimes
+- audio volume clamped
+- Dhaka midnight split and pause excluded
+- completion and resumed duration
+- daily stats and group count
+- history roundtrip
+- invalid history discarded
+- CSV formula neutralization
+- backup excludes active deadline and history
+- settings roundtrip
+- bad backup rejected
+- performance and motion sync fields
+- one minute crossing once
+- completion once
+- viewer audio disabled in adapter
+- manifest required fields
+- service worker excludes authenticated requests
+- no relay service worker registration
+- all DOM IDs referenced exist
+- no duplicate IDs
+- read-only broadcast controls
+- relay serves new assets
+- design syntax
+- extras syntax
+- app syntax
+- relay syntax
+- service worker syntax
+- PWA syntax
+
+Limitations: Audio requires user activation and is host-tab-only; browser autoplay restrictions apply. Music is local and not included in OBS viewer synchronization. History measures observed active intervals on one controller, not a cross-device audit; local storage limits, offline relay changes, timer changes between observations and multi-controller use can affect accuracy. Backups include selected background images; no secrets/history/media included. PWA install and actual offline service-worker behavior require browser testing; remote YouTube media and relay are not cached. Performance improvements are implemented but not benchmarked. No production deploy. Timer core, brand, sync modules unchanged.

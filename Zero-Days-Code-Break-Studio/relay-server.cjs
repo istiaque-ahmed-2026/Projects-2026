@@ -9,10 +9,10 @@ if(!/^[a-zA-Z0-9.:-]+$/.test(host))throw Error("Invalid host");
 const owner=crypto.randomBytes(32).toString("hex"),reader=crypto.randomBytes(32).toString("hex");
 const equal=(a,b)=>typeof a==="string"&&a.length===b.length&&crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));
 const gate=createRelayGate(owner,reader,equal);
-const allowed=new Set(["index.html","broadcast.html","timer-core.js","brand.js","design.js","sync.js","app.js","studio.css"]);
-const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8"};
+const allowed=new Set(["index.html","broadcast.html","timer-core.js","brand.js","design.js","sync.js","app.js","studio.css","extras.js","extras.css","pwa.js","sw.js","manifest.webmanifest","icon-192.png","icon-512.png"]);
+const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webmanifest":"application/manifest+json",".png":"image/png"};
 const authority=host.includes(":")?"["+host+"]":host,origin=(tls?"https":"http")+"://"+authority+":"+port;
-function headers(res){res.setHeader("Cache-Control","no-store");res.setHeader("Referrer-Policy","no-referrer");res.setHeader("X-Content-Type-Options","nosniff");res.setHeader("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://yt3.ggpht.com https://i.ytimg.com; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'");}
+function headers(res){res.setHeader("Cache-Control","no-store");res.setHeader("Referrer-Policy","no-referrer");res.setHeader("X-Content-Type-Options","nosniff");res.setHeader("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://yt3.ggpht.com https://i.ytimg.com; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'");}
 function json(res,status,body){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8"});res.end(JSON.stringify(body))}
 async function handler(req,res){
  headers(res);
