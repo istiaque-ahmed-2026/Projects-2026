@@ -356,3 +356,10 @@ Executed 61 pure regression assertions and 16 syntax/DOM checks in the developme
 - browser-tests.cjs syntax
 
 Real browser, audio, install/offline, OBS and mobile relay remain unverified. No production deployment performed by this commit. See RELEASE-CHECKLIST.md.
+
+## Final release verification
+
+- QA run 47892855784: regression and browser jobs succeeded on Ubuntu 24.04, including Chromium, Firefox and WebKit (actual headless browsers).
+- Production deployment dpl_5gSyLs7XELsJ58oTqmwxHgJ6Aokj is READY from tested commit cdfd15eb765a384c63c39e73332b4d296df48077; build repeated 61 assertions and actual relay loopback tests.
+- V1.0 preserved at branch break-studio-v1-preserved. The new main-branch documentation is post-build metadata only; the application files match the tested/deployed commit.
+- Automatic Git push deployment remains unconfigured because the existing Vercel project cannot be reconnected with the available connector. Explicit Git commit deployment works. Actual OBS capture, mobile TLS, audio output, PWA install/offline and benchmark validation remain unverified; do not claim a complete device-level audit.

@@ -6,6 +6,6 @@
 4. For automatic GitHub–Vercel deploy, connect the existing project to Projects-2026, root Zero-Days-Code-Break-Studio, build `node build.cjs`, output `dist`, no framework. Configure deployment checks before enabling automatic production. Do not create a new project or expose relay files. No credentials in repo.
 5. Update existing GitHub project README/profile and portfolio case study only after production verification. 
 
-Current status: release candidate, not a final release. Local physical/browser integrations require execution.
+Current status: V2.0 production READY. Automated regression, loopback HTTP and three browser engines passed in CI run 47892855784. Physical device/OBS/audio/PWA/offline validation remains pending. Automatic Git push deployment remains unconfigured; explicit Git commit deployment verified.
 
 Automated private relay QA: `node relay-tests.cjs`. CI workflow uses read-only repository access and does not deploy.

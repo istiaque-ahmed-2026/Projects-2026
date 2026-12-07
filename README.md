@@ -11,14 +11,14 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 | [Ghorer Hisab / ঘরের হিসাব](./Ghorer-Hisab/) | Shared household expenses and individual rent · যৌথ খরচের হিসাব | React, JavaScript, HTML, CSS | [Live Demo](https://ghorer-hisab-demo.vercel.app) |
 | [Countdown / কাউন্টডাউন](./Countdown/) | Event planner and deadline tracker · ইভেন্ট ও সময়সীমা ট্র্যাকার | HTML, CSS, JavaScript | [Live Demo](https://countdown-demo-kappa.vercel.app) |
 | [Campus Connect / ক্যাম্পাস কানেক্ট](./Campus-Connect/) | Campus skill exchange and role-based demo · ক্যাম্পাসে দক্ষতা বিনিময় | HTML, CSS, JavaScript; original PHP/MySQL | [Live Demo](https://campus-connect-demo-orcin.vercel.app) |
-| [Zero Days Code — Break Studio](./Zero-Days-Code-Break-Studio/) | Live stream break timer · লাইভ স্ট্রিমের বিরতির কাউন্টডাউন | HTML, CSS, JavaScript | [Live Demo](https://zero-days-code-break-studio-rohit-8086.vercel.app) |
+| [Zero Days Code — Break Studio V2.0](./Zero-Days-Code-Break-Studio/) | Broadcast studio, timer, themes and analytics · লাইভ বিরতি পরিচালনা | HTML, CSS, JavaScript, optional Node.js relay | [Live Demo](https://zero-days-code-break-studio-rohit-8086.vercel.app) |
 
 ## Explore each project / বিস্তারিত দেখুন
 
 - **Ghorer Hisab:** Expense splitting, monthly records and downloadable reports. হিসাব ভাগ, মাসিক রেকর্ড ও রিপোর্ট।
 - **Countdown:** Live countdowns, recurring events, calendar views and backups. কাউন্টডাউন, ক্যালেন্ডার ও ব্যাকআপ।
 - **Campus Connect:** Student, Teacher and Admin demo roles; learning requests and session management. শিক্ষার্থী, শিক্ষক ও অ্যাডমিন ডেমো।
-- **Zero Days Code — Break Studio:** Preset and custom countdowns, return time, fullscreen and broadcast mode. লাইভ বিরতির কাউন্টডাউন ও সম্প্রচার মোড।
+- **Zero Days Code — Break Studio V2.0:** Dhaka-time countdown, ten broadcast modes, six themes, separate read-only output, local session analytics, audio and offline app shell. Optional private relay for OBS/phone; see the project limitations.
 
 Open the project README for features, setup instructions and limitations. The published demos are standalone browser builds and use local storage, not a shared cloud database. Campus Connect's demo roles are not production authentication.
 
