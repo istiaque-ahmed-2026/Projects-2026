@@ -7,3 +7,5 @@
 5. Update existing GitHub project README/profile and portfolio case study only after production verification. 
 
 Current status: release candidate, not a final release. Local physical/browser integrations require execution.
+
+Automated private relay QA: `node relay-tests.cjs`. CI workflow uses read-only repository access and does not deploy.

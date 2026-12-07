@@ -1,0 +1,41 @@
+name: Break Studio release QA
+on:
+  push:
+    branches: [break-studio-v2-development]
+    paths:
+      - 'Zero-Days-Code-Break-Studio/**'
+      - '.github/workflows/break-studio-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: Zero-Days-Code-Break-Studio
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Regression and static build
+        run: node build.cjs
+      - name: Private loopback relay
+        run: node relay-tests.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: Zero-Days-Code-Break-Studio
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned test-only browser dependency
+        run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Cross-browser regression
+        run: node browser-tests.cjs
