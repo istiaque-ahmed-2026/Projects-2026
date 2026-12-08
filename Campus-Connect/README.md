@@ -1,51 +1,81 @@
 # Campus Connect | ক্যাম্পাস কানেক্ট
 
-**Campus-Based Skill Exchange Platform · ক্যাম্পাসভিত্তিক দক্ষতা বিনিময় প্ল্যাটফর্ম**
+**Campus-Based Skill Exchange Platform**
 
 [Live Demo / সরাসরি ব্যবহার করুন](https://campus-connect-demo-orcin.vercel.app)
 
-## Overview / পরিচিতি
+## ১. প্রজেক্টটি কেন তৈরি করা হয়েছে?
 
-Campus Connect is a campus learning platform where students and teachers can exchange skills, find mentors, publish learning requests and arrange learning sessions. The demo includes an administrative dashboard for community moderation.
+বিশ্ববিদ্যালয়ের অনেক শিক্ষার্থী প্রোগ্রামিং, ডিজাইন বা অন্য কোনো দক্ষতা শিখতে চান। একই ক্যাম্পাসে এমন শিক্ষার্থী বা শিক্ষক থাকতে পারেন যাঁরা সেই বিষয়টি শেখাতে পারবেন, কিন্তু তাঁদের খুঁজে পাওয়া এবং শেখার সময় নির্ধারণ করা সবসময় সহজ হয় না।
 
-শিক্ষার্থী ও শিক্ষকরা যাতে একে অপরের দক্ষতা থেকে শিখতে পারেন, মেন্টর খুঁজতে পারেন এবং শেখার সেশন আয়োজন করতে পারেন, সেই উদ্দেশ্যে তৈরি এই ওয়েব অ্যাপ। কমিউনিটি পরিচালনার জন্য অ্যাডমিন ড্যাশবোর্ডও রয়েছে।
+এই সমস্যার সমাধানে Campus Connect তৈরি করা হয়েছে। এর উদ্দেশ্য হলো ক্যাম্পাসের শিক্ষার্থী ও শিক্ষকদের মধ্যে দক্ষতা বিনিময়, মেন্টর খোঁজা, শেখার অনুরোধ প্রকাশ এবং সেশন আয়োজনের একটি কেন্দ্রীয় প্ল্যাটফর্ম তৈরি করা।
 
-## Demo access / ডেমো ব্যবহার
+## ২. প্রজেক্টটি কীভাবে কাজ করে?
 
-Choose **Student**, **Teacher** or **Admin** on the login selection screen. No email, ID or password is required. Switch roles using the logout button.
+মূল অ্যাপের প্রযুক্তি PHP ও MySQL। অনলাইনে প্রকাশিত Portfolio Demo একটি পৃথক HTML, CSS ও JavaScript সংস্করণ, যা বাস্তব অ্যাকাউন্ট ছাড়াই মূল কার্যপ্রবাহের নমুনা দেখায়।
 
-লগইন স্ক্রিন থেকে Student, Teacher অথবা Admin নির্বাচন করুন। কোনো আইডি বা পাসওয়ার্ড লাগবে না। Logout বা Switch role ব্যবহার করে অন্য রোলে প্রবেশ করা যাবে।
+ডেমো চালু করে Student, Teacher অথবা Admin নির্বাচন করা যায়। Student ও Teacher নিজেদের শেখার ও শেখানোর দক্ষতা যোগ করতে, মেন্টর খুঁজতে, পোস্ট প্রকাশ করতে এবং সেশনের অনুরোধ পাঠাতে পারেন। মেন্টর অনুরোধ গ্রহণ করলে সেশন সম্পন্ন করে রেটিং দেওয়া যায়। Admin নমুনা ব্যবহারকারী, পোস্ট, দক্ষতা ও রিপোর্ট পরিচালনা করেন। Logout দিয়ে ভূমিকা পরিবর্তন করা যায়।
 
-## Features / সুবিধাসমূহ
+```mermaid
+flowchart TD
+    A[ভূমিকা নির্বাচন] --> B[Student বা Teacher]
+    A --> C[Admin]
+    B --> D[দক্ষতা ও মেন্টর খোঁজা]
+    D --> E[শেখার অনুরোধ বা সেশন]
+    E --> F[গ্রহণ, সম্পন্ন ও রেটিং]
+    C --> G[নমুনা তথ্য পরিচালনা]
+```
 
-| English | বাংলা |
+### প্রধান ফিচার
+
+- Student, Teacher ও Admin ড্যাশবোর্ড।
+- শেখার ও শেখানোর দক্ষতা পরিচালনা।
+- শেখার পোস্ট, মন্তব্য, মেন্টর সার্চ ও প্রোফাইল।
+- সেশনের অনুরোধ, গ্রহণ, সম্পন্ন করা ও রেটিং।
+- ফিডব্যাক, নোটিফিকেশন ও ডেমো মডারেশন।
+
+## ৩. নিজের কম্পিউটারে কীভাবে সেটআপ করবেন?
+
+### পদ্ধতি ১: প্রকাশিত ফ্রন্টএন্ড ডেমো
+
+আধুনিক ব্রাউজার থাকলেই চলবে। আলাদা ডেটাবেজ বা অ্যাকাউন্ট প্রয়োজন নেই।
+
+1. [index.html](index.html) থেকে Download raw file দিয়ে ফাইলটি ডাউনলোড করুন।
+2. ব্রাউজারে ফাইলটি খুলুন।
+3. Student, Teacher বা Admin নির্বাচন করুন।
+
+Git দিয়ে চালাতে চাইলে:
+
+```bash
+git clone https://github.com/istiaque-ahmed-2026/Projects-2026.git
+cd Projects-2026/Campus-Connect
+```
+
+ফাইল ম্যানেজার থেকে index.html খুলুন। Windows Command Prompt-এ `start index.html`, Linux-এ `xdg-open index.html` এবং macOS-এ `open index.html` ব্যবহার করতে পারেন।
+
+### পদ্ধতি ২: মূল PHP/MySQL অ্যাপ (localhost)
+
+[Original-Localhost-Version](Original-Localhost-Version/) ফোল্ডারে মূল অ্যাপের আর্কাইভ `campus-connect.zip` তালিকাভুক্ত আছে। বর্তমান মূল সংস্করণের README অনুযায়ী সেটআপের ধাপ:
+
+1. XAMPP ইনস্টল করুন এবং ZIP এক্সট্র্যাক্ট করুন।
+2. অ্যাপের campus-connect ফোল্ডার XAMPP-এর htdocs-এ রাখুন।
+3. Apache ও MySQL চালু করুন।
+4. প্রয়োজনে includes/config.php-তে স্থানীয় ডেটাবেজ কনফিগার করুন।
+5. ব্রাউজারে `http://localhost/campus-connect/setup.php` খুলে নিজের অ্যাডমিন অ্যাকাউন্ট তৈরি করুন।
+6. `http://localhost/campus-connect/` খুলুন এবং সেটআপ শেষে ইনস্টলার নিষ্ক্রিয় করুন।
+
+মূল সংস্করণের [আলাদা সেটআপ গাইড](Original-Localhost-Version/README.md) দেখুন। ZIP-এর ভেতরের ফাইল ও ইনস্টলার এই ডকুমেন্টেশন আপডেটে চালিয়ে যাচাই করা হয়নি; এক্সট্র্যাক্ট করার পরে ফোল্ডারের প্রকৃত কাঠামো মিলিয়ে নিন।
+
+## ব্যবহৃত প্রযুক্তি
+
+| সংস্করণ | প্রযুক্তি |
 | --- | --- |
-| Role-based demo dashboards | তিন ধরনের ব্যবহারকারীর ড্যাশবোর্ড |
-| Teaching and learning skill management | শেখানো ও শেখার দক্ষতা পরিচালনা |
-| Learning requests, comments and mentor search | শেখার অনুরোধ, মন্তব্য ও মেন্টর খোঁজা |
-| Session requests, acceptance and completion | সেশনের অনুরোধ, গ্রহণ ও সম্পন্ন করার ব্যবস্থা |
-| Ratings, feedback and notifications | রেটিং, মতামত ও নোটিফিকেশন |
-| Demo user, post, skill and report moderation | নমুনা ব্যবহারকারী, পোস্ট, দক্ষতা ও রিপোর্ট পরিচালনা |
+| মূল অ্যাপ | PHP, MySQL, HTML, CSS, JavaScript |
+| প্রকাশিত ডেমো | HTML5, CSS3, Vanilla JavaScript, Web Storage API, Vercel |
 
-## Technology / প্রযুক্তি
+## তথ্য সংরক্ষণ ও সীমাবদ্ধতা
 
-**Original application:** PHP, MySQL, HTML, CSS and JavaScript.
-
-**Published demo:** HTML5, CSS3, vanilla JavaScript, Web Storage API and Vercel.
-
-মূল PHP ও MySQL অ্যাপ থেকে আলাদা করে ব্রাউজারভিত্তিক Portfolio Demo তৈরি করা হয়েছে।
-
-## Run locally / লোকাল ব্যবহার
-
-Download [index.html](index.html) and open it in a modern browser, or serve it from a local static web server. No dependency installation or database configuration is required for this demo.
-
-HTML ফাইল ডাউনলোড করে ব্রাউজারে খুললেই ডেমো চালানো যাবে। আলাদা ডেটাবেজ বা সফটওয়্যার ইনস্টল করতে হবে না।
-
-## Data & limitations / তথ্য ও সীমাবদ্ধতা
-
-This repository contains the standalone frontend demo, not the original PHP/MySQL application. All records are fictional. Changes are stored locally in the current browser, with no real authentication, server-side uploads or multi-user synchronization. Attachments display filenames only. The Admin role manages demo records, not real accounts. Reset demo data to restore the sample records.
-
-এটি মূল অ্যাপের আলাদা ডেমো সংস্করণ। সব তথ্য নমুনাভিত্তিক এবং নিজের ব্রাউজারে সংরক্ষিত হয়। বাস্তব অ্যাকাউন্ট, সার্ভারে ফাইল আপলোড বা একাধিক ব্যবহারকারীর মধ্যে তথ্য সিঙ্ক করার ব্যবস্থা নেই। Reset demo data দিয়ে নমুনা তথ্য ফিরিয়ে আনা যাবে।
+প্রকাশিত ডেমোতে সব রেকর্ড নমুনাভিত্তিক এবং পরিবর্তন ব্রাউজারের localStorage-এ সংরক্ষিত হয়। বাস্তব authentication, সার্ভারে ফাইল আপলোড বা বহু ব্যবহারকারীর সিঙ্ক নেই। Attachment-এ শুধু ফাইলের নাম দেখায়। Admin প্রকৃত অ্যাকাউন্ট পরিচালনা করেন না। Reset demo data দিয়ে নমুনা রেকর্ড ফিরিয়ে আনা যায়। মূল localhost অ্যাপকে production security audit সম্পন্ন সংস্করণ হিসেবে ধরে নেবেন না।
 
 ## Developer
 
