@@ -100,6 +100,7 @@ NetBeans-এ Open Project দিয়ে Original-Java-Swing ফোল্ডার
 
 - [Original-Java-Swing](./Original-Java-Swing/): প্রকাশিত একাডেমিক সোর্স ও form files।
 - [Browser-Live-Demo](./Browser-Live-Demo/): অনলাইন সংস্করণের build ও test record, সরাসরি JAR ও credits link।
+- [সর্বশেষ Browser Demo-এর পূর্ণ সোর্স ZIP](./Browser-Live-Demo/craftcycle-browser-source.zip): production deployment-এর ২৩টি source file, byte-level SHA-1 মিলিয়ে সংরক্ষিত।
 - [Academic source archive](https://github.com/istiaque-ahmed-2026/University-Academic-Works/tree/main/Semester-06/CSE-2200-Design-Project-I/CraftCycle-Source-Review/): অপরিবর্তিত মূল একাডেমিক সংগ্রহ।
 - [Group report overview](https://github.com/istiaque-ahmed-2026/University-Academic-Works/blob/main/Semester-06/CSE-2200-Design-Project-I/Group-Project/CraftCycle-Group-Report-Overview.txt): মূল রিপোর্টের প্রকাশিত সারসংক্ষেপ।
 
@@ -121,7 +122,7 @@ NetBeans-এ Open Project দিয়ে Original-Java-Swing ফোল্ডার
 - ব্রাউজারে সব Swing বাটন, বাংলা rendering ও পূর্ণ কার্যপ্রবাহের স্বাধীন end-to-end পরীক্ষা সম্পন্ন হয়নি।
 - কোনো বাস্তব payment, production authentication, shared server database বা cloud synchronization নেই। ডেমোতে কেবল কাল্পনিক তথ্য ব্যবহার করুন।
 - মূল source review স্থানীয় plaintext password ব্যবহারের ঐতিহাসিক প্রোটোটাইপ; production service হিসেবে ব্যবহার করা যাবে না।
-- Vercel থেকে পূর্ণ অভিযোজিত সোর্স উদ্ধার সীমিত হওয়ায় exact browser source snapshot এখানে অন্তর্ভুক্ত নয়। লাইভ ডেমো ও JAR লিংক দেওয়া হয়েছে; এটি মূল সোর্সের সঙ্গে গুলিয়ে ফেলা উচিত নয়।
+- অনলাইন অভিযোজিত সোর্সের ২৩টি ফাইল আলাদা ZIP-এ সংরক্ষিত। Vercel deployment file digest ও ZIP-এর SHA-256 যাচাই করা হয়েছে; মূল academic source আলাদা রাখা হয়েছে।
 - দলের প্রকাশিত source review-এর attribution বজায় রাখা হয়েছে; কোনো নতুন সাধারণ redistribution license দাবি করা হয়নি।
 
 ## Developer / Academic contribution
