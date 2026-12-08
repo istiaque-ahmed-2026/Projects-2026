@@ -1,12 +1,34 @@
 'use strict';
-(() => {
+(async () => {
  const el = id => document.getElementById(id);
  const status = message => { el('status').textContent = message; };
  const guest = el('guest'), profile = el('profile'), login = el('login'), logout = el('logout');
- if (!window.supabase?.createClient) { status('Authentication library লোড হয়নি। আবার চেষ্টা করুন।'); return; }
- const client = window.supabase.createClient('https://nillajebexfcwdoxfcrg.supabase.co', 'sb_publishable_M60W3op6prRF8zPMiIUOTw_d-VLXdxN', {
+ const retry = el('retry');
+ retry.addEventListener('click', () => location.reload());
+ function loadScript(src) {
+   return new Promise((resolve,reject) => {
+     const script = document.createElement('script');
+     const timer = setTimeout(() => { script.remove(); reject(new Error('timeout')); }, 12000);
+     script.src = src;
+     script.onload = () => { clearTimeout(timer); window.supabase?.createClient ? resolve() : reject(new Error('SDK missing')); };
+     script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error('SDK load failed')); };
+     document.head.appendChild(script);
+   });
+ }
+ status('Authentication library লোড হচ্ছে…');
+ for (const src of ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0','https://unpkg.com/@supabase/supabase-js@2.120.0']) {
+   if (window.supabase?.createClient) break;
+   try { await loadScript(src); } catch {}
+ }
+ if (!window.supabase?.createClient) {
+   status('Authentication library লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');
+   retry.hidden = false; return;
+ }
+ status('সেশন যাচাই হচ্ছে…');
+ let client;
+ try { client = window.supabase.createClient('https://nillajebexfcwdoxfcrg.supabase.co', 'sb_publishable_M60W3op6prRF8zPMiIUOTw_d-VLXdxN', {
    auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'ghorer-hisab-v2-auth' }
- });
+ }); } catch { status('Authentication চালু করা যায়নি। আবার চেষ্টা করুন।'); retry.hidden = false; return; }
  let generation = 0;
  function clearProfile() { profile.hidden = true; el('name').textContent = ''; el('email').textContent = ''; }
  function showGuest(message) { clearProfile(); guest.hidden = false; login.disabled = false; status(message); }
@@ -32,7 +54,7 @@
      const redirectTo = location.origin + location.pathname;
      const {error} = await client.auth.signInWithOAuth({provider:'google',options:{redirectTo,queryParams:{prompt:'select_account'}}});
      if (error) throw error;
-   } catch { showGuest('Google লগইন শুরু করা যায়নি। Provider সেটিংস পরীক্ষা করুন।'); }
+   } catch (error) { showGuest('Google লগইন শুরু করা যায়নি। Provider ও Redirect URL সেটিংস পরীক্ষা করুন।'); }
  });
  logout.addEventListener('click', async () => {
    logout.disabled = true; ++generation; clearProfile(); guest.hidden = true; status('লগআউট হচ্ছে…');
