@@ -1,0 +1,4 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const {instance:{exports:c}}=await WebAssembly.instantiate(await readFile(new URL('../web/core.wasm',import.meta.url)),{});
+c.reset();assert.equal(c.enqueue(1,1,1,3,2,0),1);assert.equal(c.enqueue(1,2,2,1,2,0),2);assert.equal(c.enqueue(1,1,1,1,1,0),3);assert.equal(c.process_next(),2);assert.equal(c.process_next(),3);assert.equal(c.process_next(),1);assert.equal(c.get_field(0,9),2);assert.equal(c.cancel_booking(3),1);assert.equal(c.seat_available(1,1),1);c.reset();c.enqueue(1,1,1,3,1,0);c.enqueue(1,1,2,1,10,0);c.enqueue(1,1,3,1,1,5);assert.equal(c.process_next(),2);assert.equal(c.process_next(),1);assert.equal(c.process_next(),3);console.log('PASS: WASM priority, FCFS, aging, duplicate seat and cancellation.');
