@@ -1,0 +1,10 @@
+/build/
+/dist/
+/nbproject/private/
+*.class
+/admin.txt
+/users.txt
+/usersInformation.txt
+/seller.txt
+/products.txt
+/images/

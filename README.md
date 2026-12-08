@@ -12,6 +12,7 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 | [Countdown / কাউন্টডাউন](./Countdown/) | Event planner and deadline tracker · ইভেন্ট ও সময়সীমা ট্র্যাকার | HTML, CSS, JavaScript | [Live Demo](https://countdown-demo-kappa.vercel.app) |
 | [Campus Connect / ক্যাম্পাস কানেক্ট](./Campus-Connect/) | Campus skill exchange and role-based demo · ক্যাম্পাসে দক্ষতা বিনিময় | HTML, CSS, JavaScript; original PHP/MySQL | [Live Demo](https://campus-connect-demo-orcin.vercel.app) |
 | [Zero Days Code — Break Studio V2.0](./Zero-Days-Code-Break-Studio/) | Broadcast studio, timer, themes and analytics · লাইভ বিরতি পরিচালনা | HTML, CSS, JavaScript, optional Node.js relay | [Live Demo](https://zero-days-code-break-studio-rohit-8086.vercel.app) |
+| [CraftCycle / ক্রাফটসাইকেল](./CraftCycle/) | Design Project I: Java OOP academic marketplace · হস্তশিল্প ও ব্যবহৃত পণ্য | Java, Java Swing, OOP, CheerpJ | [Live Demo](https://craftcycle-java-demo.vercel.app/) |
 
 ## Explore each project / বিস্তারিত দেখুন
 
@@ -19,8 +20,9 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 - **Countdown:** Live countdowns, recurring events, calendar views and backups. কাউন্টডাউন, ক্যালেন্ডার ও ব্যাকআপ।
 - **Campus Connect:** Student, Teacher and Admin demo roles; learning requests and session management. শিক্ষার্থী, শিক্ষক ও অ্যাডমিন ডেমো।
 - **Zero Days Code — Break Studio V2.0:** Dhaka-time countdown, ten broadcast modes, six themes, separate read-only output, local session analytics, audio and offline app shell. Optional private relay for OBS/phone; see the project limitations.
+- **CraftCycle:** Java OOP academic group project (CSE 2200, Design Project I, Semester 06); original Swing source review and browser-accessible marketplace demonstration. বাংলা পণ্য ক্যাটালগ ও buyer/seller/admin ডেমো।
 
-Open the project README for features, setup instructions and limitations. The published demos are standalone browser builds and use local storage, not a shared cloud database. Campus Connect's demo roles are not production authentication.
+Open the project README for features, setup instructions and limitations. Published demos use browser-local data rather than a shared cloud database; CraftCycle runs Java Swing via CheerpJ. Campus Connect's demo roles are not production authentication.
 
 ## Project documentation standard / প্রজেক্ট সংরক্ষণের নিয়ম
 
