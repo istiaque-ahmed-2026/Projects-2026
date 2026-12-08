@@ -5,7 +5,7 @@ const status=s=>{el('status').textContent=s};
 const copy=x=>JSON.parse(JSON.stringify(x));
 let client,owner=null,epoch=0,polling=null,fileOwner=null;
 const GH=window.GH={saved:Object.create(null),revs:Object.create(null),current:null,draft:null,busy:false};
-function controls(){root.inert=GH.busy;for(const id of ['sync','import','legacy','logout'])el(id).disabled=GH.busy;el('backup').disabled=GH.busy;}
+function controls(){root.inert=GH.busy;for(const id of ['sync','import','legacy','legacy-backup','logout'])el(id).disabled=GH.busy;el('backup').disabled=GH.busy;}
 function reset(){polling=null;fileOwner=null;el('file').value='';if(window.GHUnmount)window.GHUnmount();root.hidden=true;GH.saved=Object.create(null);GH.revs=Object.create(null);GH.current=null;GH.draft=null;GH.busy=false;controls();el('profile').textContent='';el('profile').hidden=true;el('controls').hidden=true;}
 function validMonth(s){return typeof s==='string'&&/^[0-9]{4}-(0[1-9]|1[0-2])$/.test(s)&&s.slice(0,4)!=='0000'}
 function amount(v){return typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100000000&&Math.abs(v*100-Math.round(v*100))<0.0001}
@@ -61,7 +61,7 @@ async function importRaw(raw,expectedOwner=owner,expectedEpoch=epoch){
  if(!owner||GH.busy||GH.draft){status('আগে বর্তমান হিসাব সেভ করুন।');return}
  const who=owner,gen=epoch;let records;
  try{records=parseBackup(raw)}catch(e){status(e.message||'JSON সঠিক নয়।');return}
- const clashes=records.filter(r=>GH.saved[r.month]);if(clashes.length){status('Import বাতিল: Cloud-এ আগে থেকেই আছে: '+clashes.map(r=>r.month).join(', '));return}
+ const clashes=records.filter(r=>GH.saved[r.month]);if(clashes.length){const missing=records.filter(r=>!GH.saved[r.month]);if(!missing.length){status('Import বাতিল: সব মাস Cloud-এ আগে থেকেই আছে। মূল Backup অপরিবর্তিত রাখুন।');return}if(!confirm('Cloud-এ আগে থেকেই আছে: '+clashes.map(r=>r.month).join(', ')+'. এগুলো অপরিবর্তিত রেখে শুধু '+missing.length+'টি অনুপস্থিত মাস Import করবেন?')){status('Import বাতিল।');return}records=missing;}
  if(!confirm(el('profile').textContent+' — এই অ্যাকাউন্টে '+records.length+'টি মাস Import করবেন? পুরোনো Backup অপরিবর্তিত থাকবে।'))return;
  GH.busy=true;controls();
  try{const n=await rpc('gh_import_new_months',{p_records:records},who,gen);if(n!==records.length)throw Error('Import নিশ্চিত হয়নি।');const data=await rpc('gh_load_snapshot',{},who,gen);consume(data,false);root.hidden=false;window.GHMount();status(n+'টি মাস Cloud-এ Import হয়েছে। মূল Backup রাখুন।')}
@@ -80,12 +80,13 @@ async function auth(session){
  if(!session){el('login').disabled=false;status('Google দিয়ে লগইন করুন।');return}
  if(owner===session.user?.id)return;
  status('অ্যাকাউন্ট যাচাই হচ্ছে…');
- try{const {data,error}=await client.auth.getUser();if(seq!==authSequence)return;if(error||!data?.user||data.user.id!==session.user.id)throw Error('সেশন যাচাই হয়নি।');if(data.user.is_anonymous||!data.user.identities?.some(x=>x.provider==='google'))throw Error('এই অ্যাপের জন্য Google Account প্রয়োজন।');owner=data.user.id;el('login').hidden=true;el('profile').textContent=data.user.email||'Google ব্যবহারকারী';el('profile').hidden=false;el('controls').hidden=false;try{el('legacy').hidden=!localStorage.getItem('ghorer-hisab-v1')}catch{el('legacy').hidden=true}await reload(true)}
+ try{const {data,error}=await client.auth.getUser();if(seq!==authSequence)return;if(error||!data?.user||data.user.id!==session.user.id)throw Error('সেশন যাচাই হয়নি।');if(data.user.is_anonymous||!data.user.identities?.some(x=>x.provider==='google'))throw Error('এই অ্যাপের জন্য Google Account প্রয়োজন।');owner=data.user.id;el('login').hidden=true;el('profile').textContent=data.user.email||'Google ব্যবহারকারী';el('profile').hidden=false;el('controls').hidden=false;try{const hasLegacy=!!localStorage.getItem('ghorer-hisab-v1');el('legacy').hidden=!hasLegacy;el('legacy-backup').hidden=!hasLegacy}catch{el('legacy').hidden=true;el('legacy-backup').hidden=true}await reload(true)}
  catch(e){if(seq===authSequence){status(e.message||'লগইন যাচাই হয়নি।');el('login').hidden=false;el('login').disabled=false}}
 }
 el('login').onclick=async()=>{el('login').disabled=true;status('Google-এ যাচ্ছি…');try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)throw error}catch{status('Google লগইন শুরু করা যায়নি।');el('login').disabled=false}};
 el('logout').onclick=async()=>{if(GH.busy)return;if(GH.draft&&!confirm('সেভ না হওয়া হিসাব আছে। Backup নিয়ে থাকলে লগআউট করুন।'))return;const who=owner,gen=epoch;GH.busy=true;controls();try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;if(owner===who&&epoch===gen){++epoch;owner=null;reset();el('login').hidden=false;el('login').disabled=false;status('লগআউট হয়েছে।')}}catch{if(owner===who&&epoch===gen){GH.busy=false;controls();status('লগআউট নিশ্চিত হয়নি। আবার চেষ্টা করুন।')}}};
 el('sync').onclick=()=>void reload(true);el('backup').onclick=downloadBackup;el('import').onclick=()=>{if(!owner||GH.busy)return;fileOwner={id:owner,epoch};el('file').click()};el('file').onchange=async()=>{const f=el('file').files?.[0],bound=fileOwner;fileOwner=null;el('file').value='';if(!f||!bound||bound.id!==owner||bound.epoch!==epoch)return;if(f.size>5*1024*1024){status('ফাইল 5 MB-এর বেশি।');return}try{await importRaw(await f.text(),bound.id,bound.epoch)}catch{if(bound.id===owner&&bound.epoch===epoch)status('ফাইল পড়া যায়নি।')}};
+el('legacy-backup').onclick=()=>{if(!owner||GH.busy)return;try{const raw=localStorage.getItem('ghorer-hisab-v1');if(!raw){status('পুরোনো হিসাব পাওয়া যায়নি।');return}const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ghorer-hisab-v1-original-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('পুরোনো হিসাবের মূল JSON Backup ডাউনলোড হয়েছে।')}catch{status('পুরোনো Backup নেওয়া যায়নি।')}};
 el('legacy').onclick=()=>{try{const raw=localStorage.getItem('ghorer-hisab-v1');if(raw)void importRaw(raw,owner,epoch)}catch{status('পুরোনো হিসাব পড়া যায়নি।')}};
 client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>void auth(session),0)});
 const {data}=await client.auth.getSession();await auth(data?.session||null);
