@@ -14,6 +14,7 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 | [Zero Days Code — Break Studio V2.0](./Zero-Days-Code-Break-Studio/) | Broadcast studio, timer, themes and analytics · লাইভ বিরতি পরিচালনা | HTML, CSS, JavaScript, optional Node.js relay | [Live Demo](https://zero-days-code-break-studio-rohit-8086.vercel.app) |
 | [CraftCycle / ক্রাফটসাইকেল](./CraftCycle/) | Design Project I: Java OOP academic marketplace · হস্তশিল্প ও ব্যবহৃত পণ্য | Java, Java Swing, OOP, CheerpJ | [Live Demo](https://craftcycle-java-demo.vercel.app/) |
 | [Online Ticket Booking System / অনলাইন টিকিট বুকিং](./Online-Ticket-Booking-System/) | Web Development + DBMS Lab academic project · বাসের টিকিট পরিচালনা | HTML, CSS, JavaScript; original PHP/MySQL | [Live Demo](https://online-ticket-booking-demo.vercel.app/) |
+| [Priority Ticket Booking System / প্রায়োরিটি টিকিট বুকিং](./Priority-Ticket-Booking-System/) | Operating Systems Lab (CSE 2306) · terminal scheduling simulator | C++17, Linux, WebAssembly | [Live Development Demo](https://priority-ticket-booking.vercel.app/) |
 
 ## Explore each project / বিস্তারিত দেখুন
 
@@ -23,6 +24,7 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 - **Zero Days Code — Break Studio V2.0:** Dhaka-time countdown, ten broadcast modes, six themes, separate read-only output, local session analytics, audio and offline app shell. Optional private relay for OBS/phone; see the project limitations.
 - **CraftCycle:** Java OOP academic group project (CSE 2200, Design Project I, Semester 06); original Swing source review and browser-accessible marketplace demonstration. বাংলা পণ্য ক্যাটালগ ও buyer/seller/admin ডেমো।
 - **Online Ticket Booking System:** Combined Web Development (Nasir Sir) and Database Management System Lab (Jannatul Ferdous Ruma Ma'am), Semester 07; bus ticket CRUD and an interactive browser demo. দুই কোর্সের সমন্বিত একাডেমিক প্রজেক্ট। Demo data resets on refresh.
+- **Priority Ticket Booking System:** Semester 07 OS Lab group project, developed into a CLI priority scheduling simulator with FCFS tie-breaking, aging, seat allocation and simulated payments. Browser terminal uses the same C++ WebAssembly core. Development demo; see QA and limitations.
 
 Open the project README for features, setup instructions and limitations. Published demos use browser-local or session-memory data rather than a shared cloud database; CraftCycle runs Java Swing via CheerpJ. Campus Connect's demo roles are not production authentication.
 
