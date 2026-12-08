@@ -1,0 +1,5 @@
+# Recovery and development record
+
+- Recovered from the private Semester-07 batch-16 archive: 13 original nested source/header/build files; ZIP CRC and all 14 manifest payload SHA-256 hashes verified, including the unrelated top-level CSS, which was not used.
+- Source-only backup does not contain original runtime logs, binaries or payment records. Existing backup was not modified. Old `main.cpp` was inspected for fare table, coach layout, seat range and application workflow; it was not executed. New implementation is a separate development copy rather than a line-by-line patch of the original.
+- Native core and command-line demonstration compiled and ran successfully with g++. Clang/wasm-ld built the shared scheduling core as WASM; Node executed the WASM assertions. JavaScript syntax checked. The standalone HTML passed an offline Chromium test (390 x 844 viewport). Network navigation in this environment was blocked, so live HTTP end-to-end testing was not performed. A Vercel development build is READY with a production alias; this is not a final release.
