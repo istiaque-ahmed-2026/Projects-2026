@@ -1,44 +1,104 @@
 # ⏳ Countdown | কাউন্টডাউন
 
-**Personal Event & Deadline Tracker · ব্যক্তিগত সময়সীমা ও ইভেন্ট ট্র্যাকার**
+**Countdown Desktop 3.0 — Personal Event & Deadline Tracker**
 
-[Live Demo / সরাসরি ব্যবহার করুন](https://countdown-demo-kappa.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-2563eb)](https://countdown-demo-kappa.vercel.app)
 
-## Overview / পরিচিতি
+## ১. প্রজেক্টটি কেন তৈরি করা হয়েছে?
 
-Countdown Desktop 3.0 is a browser-based planner that shows how much time remains until exams, assignments, sports events and other important dates.
+পরীক্ষা, অ্যাসাইনমেন্ট, প্রজেক্ট জমা দেওয়ার সময়সীমা কিংবা ব্যক্তিগত গুরুত্বপূর্ণ তারিখ একসঙ্গে মনে রাখা কঠিন। বিশেষ করে একজন বিশ্ববিদ্যালয়ের শিক্ষার্থীর একাধিক ডেডলাইন কাছাকাছি থাকলে কোন কাজটি আগে করা প্রয়োজন, তা নির্ধারণে সমস্যা হতে পারে।
 
-পরীক্ষা, অ্যাসাইনমেন্ট, খেলা কিংবা ব্যক্তিগত কোনো কাজের জন্য কতদিন বাকি আছে, তা এক জায়গায় দেখা ও পরিকল্পনা করার ওয়েব অ্যাপ।
+Countdown তৈরি করা হয়েছে এই ধরনের সময় ব্যবস্থাপনার সমস্যা সহজ করার জন্য। ব্যবহারকারী এক জায়গায় নিজের ইভেন্ট ও কাজের সময়সীমা সংরক্ষণ করে দেখতে পারবেন কতটা সময় বাকি আছে এবং কোন কাজটি অগ্রাধিকার দেওয়া উচিত। শিক্ষার্থী, শিক্ষক, চাকরিজীবীসহ ব্যক্তিগত পরিকল্পনা করতে চান এমন যে কেউ এটি ব্যবহার করতে পারবেন।
 
-## Features / সুবিধাসমূহ
+## ২. প্রজেক্টটি কীভাবে কাজ করে?
 
-| English | বাংলা |
+ব্যবহারকারী একটি ইভেন্টের নাম, তারিখ ও সময় নির্ধারণ করেন। JavaScript বর্তমান সময় ও নির্ধারিত সময়ের পার্থক্য হিসাব করে এবং প্রতি সেকেন্ডে কাউন্টডাউন আপডেট করে। সময়সীমা পেরিয়ে গেলে ইভেন্টটি overdue হিসেবে দেখায়; কাজ শেষ হলে completed হিসেবে চিহ্নিত করা যায়।
+
+ইভেন্ট ও সেটিংস ব্রাউজারের localStorage-এ সংরক্ষিত হয়। পেজ পুনরায় খুললে অ্যাপ সংরক্ষিত তথ্য পড়ে এবং নতুন করে অবশিষ্ট সময় হিসাব করে। JSON ব্যাকআপ দিয়ে তথ্য পুনরুদ্ধার করা যায়; CSV দিয়ে ইভেন্টের তালিকা রপ্তানি করা যায়।
+
+```mermaid
+flowchart TD
+    A[নতুন ইভেন্ট তৈরি] --> B[তারিখ ও সময় নির্ধারণ]
+    B --> C[ব্রাউজারে তথ্য সংরক্ষণ]
+    C --> D[JavaScript দিয়ে অবশিষ্ট সময় হিসাব]
+    D --> E[লাইভ কাউন্টডাউন প্রদর্শন]
+    E --> F[কাজ সম্পন্ন বা সময়সীমা অতিক্রম]
+```
+
+### প্রধান ফিচার
+
+- লাইভ কাউন্টডাউন ও ইভেন্ট চেকলিস্ট।
+- কার্ড, লিস্ট, ক্যালেন্ডার ও ফোকাস ভিউ।
+- পুনরাবৃত্ত ইভেন্ট ও দৈনিক গুরুত্বপূর্ণ কাজ নির্ধারণ।
+- সার্চ, ফিল্টার, আর্কাইভ, ট্র্যাশ ও আনডু।
+- লাইট ও ডার্ক থিম এবং মোবাইল উপযোগী লেআউট।
+- JSON ব্যাকআপ, ইমপোর্ট ও CSV এক্সপোর্ট।
+
+## ৩. নিজের কম্পিউটারে কীভাবে সেটআপ করবেন?
+
+### প্রয়োজনীয়তা
+
+একটি আধুনিক ওয়েব ব্রাউজার। Git দিয়ে ক্লোন করতে চাইলে Git ইনস্টল থাকতে হবে। সাধারণ ব্যবহারের জন্য Node.js, আলাদা সার্ভার, ডেটাবেজ বা অ্যাকাউন্ট প্রয়োজন নেই।
+
+### পদ্ধতি ১: সরাসরি ফাইল ডাউনলোড
+
+1. [index.html](index.html) ফাইলটি খুলে GitHub-এর Download raw file অপশন থেকে ডাউনলোড করুন।
+2. ফাইলটি Chrome, Edge বা অন্য আধুনিক ব্রাউজারে খুলুন।
+3. নতুন ইভেন্ট যোগ করে নাম, তারিখ ও সময় নির্ধারণ করুন।
+
+### পদ্ধতি ২: Git ব্যবহার করে
+
+Terminal অথবা Command Prompt-এ চালান:
+
+```bash
+git clone https://github.com/istiaque-ahmed-2026/Projects-2026.git
+cd Projects-2026/Countdown
+```
+
+এরপর অপারেটিং সিস্টেম অনুযায়ী ফাইলটি খুলুন।
+
+**Windows (Command Prompt):**
+
+```cmd
+start index.html
+```
+
+**Linux:**
+
+```bash
+xdg-open index.html
+```
+
+**macOS:**
+
+```bash
+open index.html
+```
+
+অথবা ফাইল ম্যানেজার থেকে index.html-এ ডাবল ক্লিক করুন। ব্রাউজারে অ্যাপটি চালু হবে।
+
+## ব্যবহৃত প্রযুক্তি
+
+| প্রযুক্তি | ব্যবহারের উদ্দেশ্য |
 | --- | --- |
-| Live countdowns and event checklists | লাইভ কাউন্টডাউন ও কাজের চেকলিস্ট |
-| Cards, list, calendar and focus views | কার্ড, তালিকা, ক্যালেন্ডার ও ফোকাস ভিউ |
-| Recurring events and daily priorities | পুনরাবৃত্ত ইভেন্ট ও দৈনিক অগ্রাধিকার |
-| Search, filters, archive, trash and undo | খোঁজ, ফিল্টার, আর্কাইভ, ট্র্যাশ ও আনডু |
-| Light/dark theme and responsive layout | লাইট ও ডার্ক থিম, মোবাইল উপযোগী ডিজাইন |
-| JSON backup, import, CSV export | JSON ব্যাকআপ, ইমপোর্ট ও CSV এক্সপোর্ট |
+| HTML5 | অ্যাপের কাঠামো |
+| CSS3 | ডিজাইন ও রেসপনসিভ লেআউট |
+| Vanilla JavaScript | সময় গণনা, ইভেন্ট পরিচালনা ও ইন্টারঅ্যাকশন |
+| Web Storage API (localStorage) | স্থানীয় তথ্য ও সেটিংস সংরক্ষণ |
+| Vercel | অনলাইন ডেপ্লয়মেন্ট |
 
-## Technology / প্রযুক্তি
+## তথ্য সংরক্ষণ ও সীমাবদ্ধতা
 
-HTML5, CSS3, vanilla JavaScript, Web Storage API, Vercel.
-
-## Getting started / ব্যবহার
-
-Open the live demo or download [index.html](index.html) and open it in a modern browser. Add an event, set its date and manage the remaining time.
-
-লাইভ ডেমো খুলে অথবা HTML ফাইল ডাউনলোড করে ব্রাউজারে চালু করুন। নতুন ইভেন্ট তৈরি করে তারিখ নির্ধারণ করুন। কোনো অ্যাকাউন্ট প্রয়োজন নেই।
-
-## Data & limitations / তথ্য ও সীমাবদ্ধতা
-
-Events are saved in browser localStorage, not in a cloud database. Export JSON backups regularly. Reminders work only while the app is running; folder backups depend on browser support and permissions.
-
-তথ্য নিজের ব্রাউজারে থাকে, ক্লাউডে সিঙ্ক হয় না। নিয়মিত JSON ব্যাকআপ রাখুন। অ্যাপ বন্ধ থাকলে রিমাইন্ডার নির্ভরযোগ্যভাবে কাজ করে না। ফোল্ডার ব্যাকআপের জন্য ব্রাউজারের সমর্থন ও অনুমতি প্রয়োজন।
-
-This repository contains the standalone web edition, not the Windows launcher or desktop shortcut package.
+- তথ্য ক্লাউডে সিঙ্ক হয় না। ব্রাউজার বা ডিভাইস পরিবর্তন করলে JSON ব্যাকআপ ইমপোর্ট করতে হবে।
+- ব্রাউজারের ডেটা মুছে ফেললে ইভেন্ট হারাতে পারে; নিয়মিত JSON ব্যাকআপ রাখুন।
+- অ্যাপ বন্ধ থাকলে রিমাইন্ডার নির্ভরযোগ্যভাবে কাজ করে না।
+- ফোল্ডার ব্যাকআপ ব্রাউজারের সমর্থন ও অনুমতির ওপর নির্ভরশীল।
+- সরাসরি ফাইল খোলার ক্ষেত্রে ব্রাউজারের স্থানীয় স্টোরেজ নীতি ভিন্ন হতে পারে।
+- এই ফোল্ডারে standalone web edition রয়েছে; Windows launcher বা desktop shortcut package নেই।
 
 ## Developer
 
-[Istiaque Ahmed Rohit](https://github.com/istiaque-ahmed-2026)
+**Istiaque Ahmed Rohit**  
+Computer Science and Engineering (CSE), University of Liberal Arts Bangladesh (ULAB)
+
+[GitHub Profile](https://github.com/istiaque-ahmed-2026)
