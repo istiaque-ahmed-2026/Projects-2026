@@ -1,0 +1,137 @@
+{
+  "source": "notebook7d17f30f31.ipynb.txt",
+  "original_sha256": "f735aed068412f90274edd948f68551a8ef8e40facbd0c05f34b331b1926edf7",
+  "public_notebook_sha256": "ce78def2e9bc0a5557686b23c89fef24e9ab5a7bfd1df1c24467a1c254cce0ed",
+  "cells": 37,
+  "code_cells": 24,
+  "markdown_cells": 13,
+  "charts": [
+    {
+      "file": "visualizations/yearly-salary-trend.png",
+      "cell": 29,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "7e4f800123b9b9654cf52692e42604617c84682fcc6b4188eb0672ffaf91053f"
+    },
+    {
+      "file": "visualizations/salary-by-experience.png",
+      "cell": 27,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "e9adf9aef916afce8418ec82a29ea2865f9f1888145aa09893f06145ae7a6ff0"
+    },
+    {
+      "file": "visualizations/salary-by-work-arrangement.png",
+      "cell": 28,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "c2a8cabcc094e1f6ea7e247e884725c6d098a0c8fead0f36dc8a987666a4a0ea"
+    },
+    {
+      "file": "visualizations/salary-by-company-size.png",
+      "cell": 33,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "b7ebe964babe93d11d7321abda1f67f6b06afcc283280e0eb967bbe81cf6af58"
+    },
+    {
+      "file": "visualizations/top-job-titles.png",
+      "cell": 26,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "71fca4d7fee9e2e5fa4bc1099409028dcbdf63ef46c17a7b5473768fcfdb214e"
+    },
+    {
+      "file": "visualizations/salary-by-job-title.png",
+      "cell": 25,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "f7c574d07041f6726161456becaa3b2c9f6cdc5e7b0e7bf61daf7288226975b0"
+    },
+    {
+      "file": "visualizations/boxplot-before-cleaning.png",
+      "cell": 14,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "8360e1b3fbdaa29635b49a7ef7e4eb25c5787722ee34f4984446a928a054da1f"
+    },
+    {
+      "file": "visualizations/boxplot-after-cleaning.png",
+      "cell": 17,
+      "output": 0,
+      "data": "First-pass subset",
+      "sha256": "883cbfd3758c66184c4772f0b6a406ccad465a8f93fea1bcecf202567c921fe3"
+    },
+    {
+      "file": "visualizations/correlation-heatmap.png",
+      "cell": 36,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "a7ab77d59331ec4e366dc83b620976245e62393b4e763a5db138b3a68091875b"
+    },
+    {
+      "file": "visualizations/total-salary-company-size.png",
+      "cell": 32,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "70df0667dabdaeecc555b7a6d3dd905c0279ef7556f11a1eb6b12563d8b1ae73"
+    },
+    {
+      "file": "visualizations/boxplot-median-replacement.png",
+      "cell": 21,
+      "output": 0,
+      "data": "Median-replacement experiment",
+      "sha256": "9200d8906be63e781c2356d252919d1a200b6b521a38565114b7eb545b26d948"
+    },
+    {
+      "file": "visualizations/distribution-work-year.png",
+      "cell": 23,
+      "output": 0,
+      "data": "Median-replacement experiment",
+      "sha256": "a30ea362700fee8cbc14ef99d8d486a7c1b65cf4914ce7cd91d69921a92d983b"
+    },
+    {
+      "file": "visualizations/distribution-salary.png",
+      "cell": 23,
+      "output": 1,
+      "data": "Median-replacement experiment",
+      "sha256": "6ea1ebb7d0daa1e72cd7f71281093096e149d171f112e5be8aaa9a153d854868"
+    },
+    {
+      "file": "visualizations/distribution-salary-in-usd.png",
+      "cell": 23,
+      "output": 2,
+      "data": "Median-replacement experiment",
+      "sha256": "cadc21317c1e9df6689f69541033233b6ec48e57aea84c90e73e27440822d148"
+    },
+    {
+      "file": "visualizations/distribution-remote-ratio.png",
+      "cell": 23,
+      "output": 3,
+      "data": "Median-replacement experiment",
+      "sha256": "c649f0552646c26abc319ebf478f775e37ae892204f215d0d0b16718dd44078b"
+    },
+    {
+      "file": "visualizations/experience-total-share.png",
+      "cell": 34,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "c0200fdccdaeb20ab20bffffe5bef7d7ce8c837a6d025d10ebc3808297da9513"
+    },
+    {
+      "file": "visualizations/experience-total-bars.png",
+      "cell": 34,
+      "output": 1,
+      "data": "Original records",
+      "sha256": "a88d9416cc60fface52068fffeb74fcdd6db15373c0b394f09de61a64b67719b"
+    },
+    {
+      "file": "visualizations/encoded-relationships.png",
+      "cell": 35,
+      "output": 0,
+      "data": "Original records",
+      "sha256": "b28b409d56fa45a21fa632d600fccc20faefaaf8c10f8354e0e3cb56faaf55de"
+    }
+  ],
+  "publication_edits": "Removed execution metadata, traceback paths and row previews in cells 12 and 16. All code, chart bytes, summary statistics and the cell 4 error type are preserved."
+}
