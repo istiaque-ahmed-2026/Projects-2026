@@ -16,6 +16,8 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 | [Online Ticket Booking System / অনলাইন টিকিট বুকিং](./Online-Ticket-Booking-System/) | Web Development + DBMS Lab academic project · বাসের টিকিট পরিচালনা | HTML, CSS, JavaScript; original PHP/MySQL | [Live Demo](https://online-ticket-booking-demo.vercel.app/) |
 | [Priority Ticket Booking System / প্রায়োরিটি টিকিট বুকিং](./Priority-Ticket-Booking-System/) | Operating Systems Lab (CSE 2306) · terminal scheduling simulator | C++17, Linux, WebAssembly | [Live Development Demo](https://priority-ticket-booking.vercel.app/) |
 
+| [AI Job Salary Analysis](./AI-Job-Salary-Analysis/) | Academic group research on salary patterns and exploratory data analysis | Python, Pandas, NumPy, Matplotlib, Seaborn | [Research Findings](./AI-Job-Salary-Analysis/) |
+
 ## Explore each project / বিস্তারিত দেখুন
 
 - **Ghorer Hisab:** Expense splitting, monthly records and downloadable reports. হিসাব ভাগ, মাসিক রেকর্ড ও রিপোর্ট।
