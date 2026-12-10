@@ -17,7 +17,7 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 | [Priority Ticket Booking System / প্রায়োরিটি টিকিট বুকিং](./Priority-Ticket-Booking-System/) | Operating Systems Lab (CSE 2306) · terminal scheduling simulator | C++17, Linux, WebAssembly | [Live Development Demo](https://priority-ticket-booking.vercel.app/) |
 | [AI Job Salary Analysis](./AI-Job-Salary-Analysis/) | Academic group research on salary patterns and exploratory data analysis | Python, Pandas, NumPy, Matplotlib, Seaborn | [Research Findings](./AI-Job-Salary-Analysis/) |
 | [ESP32 Smart Home Automation](./ESP32-Smart-Home-Automation/) | CSE 3102 academic group prototype · বৃষ্টি ও পানি শনাক্তকরণভিত্তিক অটোমেশন | ESP32, Embedded Systems, IoT | [Project Documentation](./ESP32-Smart-Home-Automation/) |
-| [Low-Light Face Detection](./Low-Light-Face-Detection/) | Paper-inspired academic AI/ML experiment · recorded baseline improvement | Python, YOLO, Computer Vision, Google Colab (student-reported) | [Research Documentation](./Low-Light-Face-Detection/) |
+| [Low-Light Face Detection](./Low-Light-Face-Detection/) | Paper-inspired academic AI/ML experiment · recorded baseline improvement | Python, YOLO, Computer Vision, Google Colab (notebook archived) | [Research Documentation](./Low-Light-Face-Detection/) |
 
 ## Explore each project / বিস্তারিত দেখুন
 
@@ -29,7 +29,7 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 - **Online Ticket Booking System:** Combined Web Development (Nasir Sir) and Database Management System Lab (Jannatul Ferdous Ruma Ma'am), Semester 07; bus ticket CRUD and an interactive browser demo. দুই কোর্সের সমন্বিত একাডেমিক প্রজেক্ট। Demo data resets on refresh.
 - **Priority Ticket Booking System:** Semester 07 OS Lab group project, developed into a CLI priority scheduling simulator with FCFS tie-breaking, aging, seat allocation and simulated payments. Browser terminal uses the same C++ WebAssembly core. Development demo; see QA and limitations.
 - **ESP32 Smart Home Automation:** CSE 3102 group prototype, documented from academic presentation reviews. Original firmware and demonstration video are unavailable; proposed extensions are not verified.
-- **Low-Light Face Detection:** Student-reported Colab implementation, inspired by HLA-Face; archived baseline and improved metrics, with original notebook recovery pending.
+- **Low-Light Face Detection:** Student-reported Colab implementation, inspired by HLA-Face; archived baseline and improved metrics, with [original notebook](https://github.com/istiaque-ahmed-2026/Projects-2026/blob/main/Low-Light-Face-Detection/notebooks/LowLight_Face_Detection_Colab.ipynb) archived and final logs/reproduction pending.
 
 Open the project README for features, setup instructions and limitations. Published demos use browser-local or session-memory data rather than a shared cloud database; CraftCycle runs Java Swing via CheerpJ. Campus Connect's demo roles are not production authentication.
 
