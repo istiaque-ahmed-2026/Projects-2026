@@ -1,68 +1,64 @@
-# Low-Light Face Detection — Academic AI/ML Experiment
+# AME-UniPrior — Low-Light Face Detection
 
-**University of Liberal Arts Bangladesh (ULAB) | AI and Machine Learning | Semester 09 archive**
+**University of Liberal Arts Bangladesh (ULAB) | Academic AI/ML research implementation**
 
-**Research type:** Paper-inspired computer vision implementation and experimental baseline improvement.
+**Primary research:** UniPrior (CVPR 2026) · **Proposed extension:** AME-UniPrior · **Detector:** DSFD · **Benchmark:** DarkFace
 
-## ১. কেন এই প্রজেক্ট?
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/istiaque-ahmed-2026/Projects-2026/blob/main/Low-Light-Face-Detection/notebooks/AME_UniPrior_DarkFace.ipynb)
 
-কম আলোতে ছবির দৃশ্যমানতা ও facial features দুর্বল হয়ে যায়। এই একাডেমিক কাজের উদ্দেশ্য ছিল প্রকাশিত low-light face detection গবেষণা থেকে ধারণা নিয়ে নিজের পরীক্ষায় একটি lightweight detector-এর ফলাফল উন্নত করা।
+[Corrected original notebook](notebooks/AME_UniPrior_DarkFace.ipynb) · [Notebook audit](docs/NOTEBOOK-AUDIT.md) · [Primary paper](https://openaccess.thecvf.com/content/CVPR2026/html/Li_Towards_Generalized_Representations_for_Low-Light_Understanding_When_Signal_Constancy_Meets_CVPR_2026_paper.html)
 
-## ২. Research references
+## ১. কেন এই গবেষণা?
 
-Wang, W., Yang, W., & Liu, J. (2021). HLA-Face: Joint High-Low Adaptation for Low Light Face Detection. *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*. https://doi.org/10.1109/CVPR46437.2021.01593
+কম আলোতে face detection-এর সমস্যা নিয়ে প্রকাশিত UniPrior গবেষণার reproduction এবং তার ওপর adaptive multi-enhancer prediction fusion extension নিয়ে এই কাজটি পরিকল্পিত। শিক্ষার্থীর বর্ণনা অনুযায়ী তিনি নিজে Colab-এ implementation তৈরি ও পরীক্ষা চালিয়ে UniPrior-এর তুলনায় উন্নত ফল পেয়েছিলেন। সেই ফলাফল বর্তমানে সংরক্ষিত notebook-এ নেই; তাই নির্দিষ্ট AME mAP বা উন্নতির পরিমাণ যাচাইকৃত হিসেবে প্রকাশ করা হচ্ছে না।
 
-[Paper on arXiv](https://arxiv.org/abs/2104.01984) · [Authors' project page](https://daooshee.github.io/HLA-Face-Website/)
+## ২. গবেষণার উৎস
 
-The early academic proposal explicitly references HLA-Face. It addresses adaptation from normal-light to low-light imagery. The subsequent student experiment explores a different lightweight detector workflow; it is not established as an exact reproduction of HLA-Face.
+- Li et al., *Towards Generalized Representations for Low-Light Understanding: When Signal Constancy Meets Semantic Enrichment*, CVPR 2026. [Paper](https://openaccess.thecvf.com/content/CVPR2026/html/Li_Towards_Generalized_Representations_for_Low-Light_Understanding_When_Signal_Constancy_Meets_CVPR_2026_paper.html) · [Official repository](https://github.com/lyf1212/UniPrior)
+- HLA-Face and DSFD are secondary face-protocol/architecture references, not the primary method of this project.
+- The notebook states that complete official UniPrior face-detection/TTA implementation was unavailable when its specification was prepared (27 August 2026). Its proposed reproduction is separate from the original authors' implementation.
 
-The recovered notebook additionally names UniPrior, *Towards Generalized Representations for Low-Light Understanding: When Signal Constancy Meets Semantic Enrichment* (CVPR 2026), as a comparison reference. [Authors' project page](https://lyf1212.github.io/lyf1212bachelor.github.io/UniPrior/). The notebook alone does not establish which paper was the primary source.
+## ৩. Research design and individual contribution
 
-## ৩. আমার অবদান
+The supplied notebook defines two distinct tracks:
 
-নিজের বর্ণনা অনুযায়ী আমি Google Colab-এ paper-inspired implementation তৈরি করি, মডেল রান করি এবং বিভিন্ন পরিবর্তনের পর নিজের baseline-এর তুলনায় ফলাফল উন্নত করি। এই attribution ১১ ডিসেম্বর ২০২৬-এ শিক্ষার্থীর দেওয়া তথ্যের ভিত্তিতে; মূল Colab notebook এখন উদ্ধার ও GitHub-এ byte-for-byte যাচাই করে সংরক্ষণ করা হয়েছে।
+| Track | Methods defined |
+| --- | --- |
+| R — Reproduction | DSFD; Reproduced UniPrior; Reproduced UniPrior + paper TTA |
+| E — Extension | AME-UniPrior; AME-UniPrior + paper-TTA view; AME-UniPrior + Gate-TTA |
 
-আর্কাইভের প্রাথমিক প্রস্তাবে YOLOv8n, adaptive enhancement ও CBAM বিবেচনা করা হয়েছিল। পরবর্তী experiment record-এ baseline, dark augmentation, P2 detection head, combined variant এবং higher-resolution input-এর পরীক্ষা উল্লেখ আছে। প্রাথমিক প্রস্তাবের সব feature বাস্তবায়িত হয়েছে বলে দাবি করা হচ্ছে না।
+The AME design uses the raw image alongside five enhancement branches (EnlightenGAN, URetinex-Net, SCI, Zero-DCE and Zero-DCE++). The notebook defines a source-trained gate and prediction fusion; it specifies WIDER FACE/DarkISP training and source validation, with DarkFace intended for locked final evaluation.
 
-### Original notebook and experimental workflow
+The code also defines provenance checks, dataset manifests, frozen enhancer components, final-test locks, saved-prediction evaluation, seed-level statistics and ablation reporting. These are design/code features, not evidence that the complete pipeline ran successfully.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/istiaque-ahmed-2026/Projects-2026/blob/main/Low-Light-Face-Detection/notebooks/LowLight_Face_Detection_Colab.ipynb)
+## ৪. Published benchmark — reference only
 
-[View original notebook](notebooks/LowLight_Face_Detection_Colab.ipynb) · [Notebook audit](docs/NOTEBOOK-AUDIT.md)
+Values below are transcribed from the notebook's paper-reference table; they are not the student's results.
 
-The supplied notebook contains 56 cells (27 code, 29 markdown). Saved environment output shows Tesla T4, PyTorch 2.11.0+cu128, Ultralytics 8.4.117 and Albumentations 2.0.8. It defines five configurations: YOLOv8n, YOLOv8n + dark augmentation, YOLOv8n-P2, YOLOv8n-P2 + dark augmentation, and the combined variant at 960 px (rather than 640 px). It also contains a gamma/CLAHE adaptive enhancement comparison. These are configurations defined in the code, not five independently verified successful runs.
+| Method | Paper-reported mAP@0.5 (%) |
+| --- | ---: |
+| DSFD | 16.1 |
+| EnlightenGAN + DSFD | 31.3 |
+| URetinex-Net + DSFD | 31.4 |
+| SCI + DSFD | 34.5 |
+| Zero-DCE + DSFD | 41.3 |
+| Zero-DCE++ + DSFD | 40.9 |
+| UniPrior | 31.3 |
+| UniPrior + TTA Enhancer | 33.6 |
+| AME-UniPrior (student experiment) | Not recovered / unverified |
 
-## ৪. Recorded experimental results
+No numeric improvement, state-of-the-art claim, or comparison against the paper is asserted. A fair comparison requires the same evaluation protocol, official evaluator, saved predictions and comparable reproduced baselines.
 
-| Metric | Baseline | Improved recorded endpoint | Absolute change |
-| --- | ---: | ---: | ---: |
-| Precision | 36.29% | 48.23% | +11.94 percentage points |
-| Recall | 11.89% | 19.22% | +7.33 percentage points |
-| F1 score | 17.91% | 27.49% | +9.58 percentage points |
-| Throughput (FPS) | 354.9 | 129.9 | −225.0 FPS |
+## ৫. Notebook and reproducibility
 
-![Recorded baseline and improved metrics](assets/results.svg)
+The corrected original notebook contains 77 cells (47 code, 30 markdown). It has four saved stream outputs, including setup/reference information; all code execution counts are null and no final metric output is embedded.
 
-ফলাফল থেকে নিজের baseline-এর তুলনায় precision, recall ও F1 বৃদ্ধি পাওয়ার পাশাপাশি inference throughput কমার trade-off দেখা যায়। Relative F1 improvement approximately 53.5%. These values are transcribed from the academic archive, not newly reproduced. They are not comparable evidence of outperforming the published HLA-Face paper.
+The saved configuration is smoke mode, with research execution disabled and multiple authentic-component integration hooks unset. The notebook describes a reproduction/extension framework and requires external authorized datasets, checkpoints, authentic components and an official evaluation setup. It is not a verified end-to-end runnable release. No rerun was performed during archival review.
 
-## ৫. Dataset and evaluation context
+The intended final report path is `reports/final_results.csv` inside the configured project directory. Recovered results, if available, should be audited together with logs, predictions, evaluation protocol and checkpoint/config hashes.
 
-The archived experiment discusses WIDER FACE training/validation and held-out DARK FACE evaluation. The recovered notebook defines dataset paths, settings and evaluation code; actual training settings, dataset version, exact split counts and result CSVs still require confirmation. It explicitly references UniPrior as a benchmark and warns against direct comparison under different test protocols. The archived HLA-Face reference and notebook's UniPrior reference are distinct. Selecting the best configuration on DARK FACE also makes that dataset a model-selection set, rather than an untouched final test for the selected model.
+## ৬. Correction and evidence policy
 
-- [WIDER FACE reference](https://arxiv.org/abs/1511.06523)
-- [DARK FACE benchmark information](https://flyywh.github.io/CVPRW2019LowLight/)
+The student identified the previously supplied YOLO notebook as the wrong file on 11 December 2026. Its metrics, chart and implementation details are not evidence for AME-UniPrior and have been withdrawn from this project's active research claims. The corrected source is the supplied AME-UniPrior notebook. The existing university archive and Git history are preserved.
 
-No face images, personal records, model weights or identity-recognition data are redistributed. This is a face-localization experiment, not a face recognition or identification project.
-
-## ৬. Local setup and reproducibility
-
-মূল notebook এখন [Google Colab-এ খোলা যাবে](https://colab.research.google.com/github/istiaque-ahmed-2026/Projects-2026/blob/main/Low-Light-Face-Detection/notebooks/LowLight_Face_Detection_Colab.ipynb)। Notebook-এ dependency installation, Google Drive dataset discovery, annotation conversion, model training এবং evaluation-এর কোড আছে। প্রয়োজনীয় অনুমোদিত datasets, model weights ও উপযুক্ত GPU environment ছাড়া পুরো workflow চলবে না। বর্তমান ফাইলের QUICK_MODE=True (3 epochs, 10% training fraction); full-mode configuration is 40 epochs, 100% fraction. Which mode produced the archived results remains unconfirmed.
-
-This notebook has saved setup/environment outputs only; no training or final metric outputs are embedded. The numerical results above remain separately sourced from the academic archive. No independent rerun was performed.
-
-## ৭. Evidence
-
-- [Early proposal: adaptive enhancement and CBAM](https://github.com/istiaque-ahmed-2026/University-Academic-Works/blob/main/Semester-09/Artificial-Intelligence-and-Machine-Learning/Research/Adaptive-Enhancement-CBAM-Proposal.md)
-- [Later experimental record](https://github.com/istiaque-ahmed-2026/University-Academic-Works/blob/main/Semester-09/Artificial-Intelligence-and-Machine-Learning/Research/Low-Light-Face-Detection-Experiment-Review.md)
-
-**Status:** Student-reported completed academic implementation with archived experiment results; original notebook archived; final logs and independent reproduction pending. Not a peer-reviewed publication or verified state-of-the-art result.
+**Status:** Notebook recovered and archived; student-reported improved result, exact metric and independent reproduction pending. Academic implementation, not a peer-reviewed publication.
