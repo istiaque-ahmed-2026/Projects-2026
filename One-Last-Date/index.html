@@ -3,37 +3,37 @@
 .answers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.answers button{min-width:124px}.play-label{font-size:12px;color:#e3cbb8;margin:22px 0 4px}.arena{border:1px solid #70576c66;border-radius:16px}.target{touch-action:none}
 .decline-area{display:block;padding:0;background:#261a30;color:#fff5ed;cursor:pointer;border:1px solid #987d99;margin-top:6px;height:156px;touch-action:manipulation}.decline-pill{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;min-height:48px;border-radius:999px;pointer-events:none;user-select:none}.decline-area:focus-visible{outline:2px solid #f6d4a6;outline-offset:3px}#declineHint{margin:14px 0 5px}
 .answers{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px 0 5px;min-height:106px}.answers button{min-width:124px}.no-slot{display:grid;place-items:center;min-width:168px;min-height:100px}#no{position:relative;transition:transform 100ms ease-out;will-change:transform;touch-action:manipulation}@media(prefers-reduced-motion:reduce){#no{transition:none}}@media(max-width:380px){.answers{gap:2px}.no-slot{min-width:152px}}
-</style></head><body><main class="card" id="invite"><div class="eyebrow">DECEMBER 31 · NEW YEAR'S EVE</div><div class="date">31</div><div class="month">DEC</div><form id="form"><h1>A little question.</h1><p>Enter your name to open the invitation.</p><label for="name">Your name</label><input id="name" maxlength="50" required autocomplete="given-name" placeholder="Type your name"><button class="primary next">Open invitation →</button></form><section id="question" hidden><h1 id="title"></h1><p>One little plan before the new year begins.</p><div class="answers"><button class="primary" id="yes" type="button">Yes!</button><div class="no-slot" id="noSlot"><button class="secondary" id="no" type="button">No, thanks</button></div></div><p class="hint">Both answers are welcome.</p><button class="back" id="back">← Change name</button></section><div class="version">VERSION 3.0</div></main><dialog id="result"><h2 id="message"></h2><p>Happy New Year!</p><form method="dialog"><button class="primary">Close</button></form></dialog><script>
+#no{z-index:5;transition:transform 180ms cubic-bezier(.22,.8,.24,1);white-space:nowrap}.card{overflow:visible}@media(prefers-reduced-motion:reduce){#no{transition:none!important}}
+</style></head><body><main class="card" id="invite"><div class="eyebrow">DECEMBER 31 · NEW YEAR'S EVE</div><div class="date">31</div><div class="month">DEC</div><form id="form"><h1>A little question.</h1><p>Enter your name to open the invitation.</p><label for="name">Your name</label><input id="name" maxlength="50" required autocomplete="given-name" placeholder="Type your name"><button class="primary next">Open invitation →</button></form><section id="question" hidden><h1 id="title"></h1><p>One little plan before the new year begins.</p><div class="answers"><button class="primary" id="yes" type="button">Yes!</button><div class="no-slot" id="noSlot"><button class="secondary" id="no" type="button">No, thanks</button></div></div><p class="hint">Both answers are welcome.</p><button class="back" id="back">← Change name</button></section><div class="version">VERSION 3.1</div></main><dialog id="result"><h2 id="message"></h2><p>Happy New Year!</p><form method="dialog"><button class="primary">Close</button></form></dialog><script>
 'use strict';
 const $=id=>document.getElementById(id),form=$('form'),input=$('name'),question=$('question'),result=$('result'),no=$('no'),slot=$('noSlot'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let person='',x=0,y=0,hover=false,pressed=false;
-function place(nx,ny){x=nx;y=ny;no.style.transform='translate3d('+x+'px,'+y+'px,0)'}
-function reset(){hover=false;pressed=false;place(0,0)}
-function pointerMove(e){
- if(question.hidden||result.open||reduced.matches||e.pointerType==='touch'||pressed||hover)return;
- const r=slot.getBoundingClientRect(),b=no.getBoundingClientRect();
- const px=e.clientX,py=e.clientY;
- if(px>=b.left&&px<=b.right&&py>=b.top&&py<=b.bottom){hover=true;return}
- let dx=r.left+r.width/2-px,dy=r.top+r.height/2-py,d=Math.hypot(dx,dy);
- const radius=155;
- if(d>=radius){place(0,0);return}
- if(d<1){dx=1;dy=0;d=1}
- const amount=24*(1-d/radius);
- place(dx/d*amount,dy/d*amount);
+let person='',played=false,timer=0,traveling=false;
+function home(){clearTimeout(timer);timer=0;traveling=false;no.style.transform='translate3d(0px,0px,0px)';}
+function reset(){home();played=false}
+function move(e){
+ if(question.hidden||result.open||played||reduced.matches||e.pointerType==='touch'||e.buttons||document.activeElement===no)return;
+ const b=no.getBoundingClientRect(),px=e.clientX,py=e.clientY;
+ const edge=Math.hypot(Math.max(b.left-px,0,px-b.right),Math.max(b.top-py,0,py-b.bottom));
+ if(edge>80||edge===0)return;
+ const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+ const pad=16,maxX=w-b.width-pad,maxY=h-b.height-pad;
+ if(maxX<pad||maxY<pad)return;
+ const card=$('invite').getBoundingClientRect();
+ const candidates=[[pad,pad],[maxX,pad],[pad,maxY],[maxX,maxY]].filter(([x,y])=>x+b.width<card.left||x>card.right||y+b.height<card.top||y>card.bottom);
+ if(!candidates.length)return;
+ candidates.sort((a,c)=>Math.hypot(c[0]+b.width/2-px,c[1]+b.height/2-py)-Math.hypot(a[0]+b.width/2-px,a[1]+b.height/2-py));
+ const [nx,ny]=candidates[0];played=true;traveling=true;
+ no.style.transform='translate3d('+(nx-b.left)+'px,'+(ny-b.top)+'px,0px)';
+ timer=setTimeout(home,700);
 }
-document.addEventListener('pointermove',pointerMove,{passive:true});
-no.addEventListener('pointerenter',()=>{hover=true});
-no.addEventListener('pointerleave',()=>{hover=false});
-no.addEventListener('pointerdown',()=>{pressed=true});
-window.addEventListener('pointerup',()=>{pressed=false});
-window.addEventListener('pointercancel',()=>{pressed=false;hover=false});
-no.addEventListener('focus',()=>{hover=true});no.addEventListener('blur',()=>{hover=false;pressed=false});
-document.addEventListener('pointerleave',()=>{if(!pressed)reset()});
-window.addEventListener('resize',reset);
-reduced.addEventListener('change',reset);
+document.addEventListener('pointermove',move,{passive:true});
+no.addEventListener('focus',()=>{played=true;home()});
+no.addEventListener('pointerdown',()=>{played=true});
+window.addEventListener('resize',home);window.addEventListener('scroll',home,{passive:true});
+reduced.addEventListener('change',home);
 form.addEventListener('submit',e=>{e.preventDefault();person=input.value.trim();if(!person){input.setCustomValidity('Please enter your name.');input.reportValidity();return}$('title').textContent=person+', will you be my date on December 31st?';form.hidden=true;question.hidden=false;reset()});
 input.addEventListener('input',()=>input.setCustomValidity(''));
 $('back').addEventListener('click',()=>{reset();question.hidden=true;form.hidden=false;input.focus()});
-function respond(yes){reset();$('message').textContent=yes?'A little celebration!':'No worries, '+person+'.';result.showModal()}
+function respond(yes){played=true;home();$('message').textContent=yes?'A little celebration!':'No worries, '+person+'.';result.showModal()}
 $('yes').addEventListener('click',()=>respond(true));no.addEventListener('click',()=>respond(false));
 </script></body></html>
