@@ -1,4 +1,4 @@
-# One Last Date 2.5
+# One Last Date 2.6
 
 ## কেন এই প্রজেক্ট?
 HTML, CSS ও JavaScript ব্যবহার করে একটি ছোট interactive frontend experiment তৈরি করা হয়েছে। এটি personalized New Year's Eve invitation এবং একটি আলাদা runaway-button game-এর সমন্বয়।
@@ -21,3 +21,6 @@ index.html ব্রাউজারে খুলুন। প্রয়োজন�
 
 ## Source and license
 Adapted from [Proposal Website Using AI](https://github.com/istahmedrohit11/Proposal-Website-Using-AI--3-). Original LICENSE retained. See LICENSE.
+
+## Version 2.6
+অ্যানিমেশনের response interval ৩৫০ থেকে ১৬০ ms এবং interpolation factor ০.১৭ থেকে ০.৩৪ করা হয়েছে। Game mode-এ pointerdown তাৎক্ষণিক animation frame চালায়। মূল invitation-এ উভয় উত্তর কার্যকর; game mode-এ ক্লিকের কোনো উত্তর বা popup নেই। নতুন পরিবর্তনের JavaScript syntax যাচাই করা হয়েছে; live browser retest বাকি।
