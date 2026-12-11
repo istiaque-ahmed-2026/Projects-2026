@@ -19,16 +19,31 @@ function pointerProximity(rect,x,y){
  return {distance,inside:distance===0,near:distance>0&&distance<=PROXIMITY_PX};
 }
 // Phase 04: calculate a directional displacement for the one-time animation.
+// Phase 05: respect the currently visible viewport, including browser zoom.
 const MAX_TRAVEL_PX=120;
-function directionalOffset(rect,px,py,viewportWidth,viewportHeight){
+function visibleViewport(root,visual){
+ if(visual&&[visual.width,visual.height,visual.offsetLeft,visual.offsetTop].every(Number.isFinite)&&visual.width>0&&visual.height>0){
+  return {left:visual.offsetLeft,top:visual.offsetTop,width:visual.width,height:visual.height};
+ }
+ return {left:0,top:0,width:root.clientWidth,height:root.clientHeight};
+}
+function movementBounds(rect,viewport){
+ const pad=viewport.width<480?12:16;
+ const minX=viewport.left+pad,minY=viewport.top+pad;
+ const maxX=viewport.left+viewport.width-rect.width-pad,maxY=viewport.top+viewport.height-rect.height-pad;
+ if(![minX,minY,maxX,maxY].every(Number.isFinite)||maxX<minX||maxY<minY)return null;
+ return {minX,minY,maxX,maxY};
+}
+function directionalOffset(rect,px,py,viewport){
  const dx=rect.left+rect.width/2-px,dy=rect.top+rect.height/2-py;
- const length=Math.hypot(dx,dy);
- if(length<1)return {x:0,y:0};
- const pad=16,maxX=viewportWidth-rect.width-pad,maxY=viewportHeight-rect.height-pad;
- if(maxX<pad||maxY<pad)return {x:0,y:0};
+ const length=Math.hypot(dx,dy),limits=movementBounds(rect,viewport);
+ if(!limits||!Number.isFinite(length)||length<1)return {x:0,y:0};
+ const {minX,minY,maxX,maxY}=limits;
+ // Skip the optional animation if the original button is partly outside the visible area.
+ if(rect.left<minX||rect.left>maxX||rect.top<minY||rect.top>maxY)return {x:0,y:0};
  const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
- const nextX=clamp(rect.left+dx/length*MAX_TRAVEL_PX,pad,maxX);
- const nextY=clamp(rect.top+dy/length*MAX_TRAVEL_PX,pad,maxY);
+ const nextX=clamp(rect.left+dx/length*MAX_TRAVEL_PX,minX,maxX);
+ const nextY=clamp(rect.top+dy/length*MAX_TRAVEL_PX,minY,maxY);
  return {x:nextX-rect.left,y:nextY-rect.top};
 }
 function overlaps(rect,other,offset){
@@ -39,7 +54,7 @@ function move(e){
  const b=no.getBoundingClientRect(),px=e.clientX,py=e.clientY;
  const proximity=pointerProximity(b,px,py);
  if(!proximity.near)return;
- const offset=directionalOffset(b,px,py,document.documentElement.clientWidth,document.documentElement.clientHeight);
+ const offset=directionalOffset(b,px,py,visibleViewport(document.documentElement,window.visualViewport));
  if(Math.hypot(offset.x,offset.y)<8)return;
  // Do not cover either of the other interactive controls.
  if(overlaps(b,$('yes').getBoundingClientRect(),offset)||overlaps(b,$('back').getBoundingClientRect(),offset))return;
@@ -51,6 +66,7 @@ document.addEventListener('pointermove',move,{passive:true,capture:true});
 no.addEventListener('focus',()=>{played=true;home()});
 no.addEventListener('pointerdown',()=>{played=true});
 window.addEventListener('resize',home);window.addEventListener('scroll',home,{passive:true});
+if(window.visualViewport){window.visualViewport.addEventListener('resize',home);window.visualViewport.addEventListener('scroll',home,{passive:true});}
 reduced.addEventListener('change',home);
 form.addEventListener('submit',e=>{e.preventDefault();person=input.value.trim();if(!person){input.setCustomValidity('Please enter your name.');input.reportValidity();return}$('title').textContent=person+', will you be my date on December 31st?';form.hidden=true;question.hidden=false;reset()});
 input.addEventListener('input',()=>input.setCustomValidity(''));
