@@ -1,11 +1,11 @@
-# One Last Date 2.8
+# One Last Date 2.9
 
 ## কেন এই প্রজেক্ট?
 HTML, CSS ও JavaScript ব্যবহার করে একটি ছোট interactive frontend experiment তৈরি করা হয়েছে। এটি personalized New Year's Eve invitation এবং একটি আলাদা runaway-button game-এর সমন্বয়।
 
 ## কীভাবে কাজ করে?
 - নাম দিয়ে invitation খোলা যায়। Yes ও No দুটোই কার্যকর।
-- মূল পেজে Yes ও No স্থির ও কার্যকর। পৃথক, স্পষ্টভাবে চিহ্নিত playful target এবং game mode-এ ধারাবাহিক X/Y movement।
+- মূল পেজে Yes এবং একটি স্থির clickable No area। No-এর ভেতরের label ধারাবাহিকভাবে X/Y অক্ষে সরে; পুরো No area-তে ক্লিক করলে প্রত্যাখ্যান করা যায়। পৃথক game mode-এও animation আছে।
 - উভয় পেজ একই requestAnimationFrame animation engine ব্যবহার করে। Desktop pointer এবং mobile touch support, screen boundary এবং reduced-motion preference বিবেচনা করা হয়েছে।
 - Dark purple, rose gold ও champagne theme। কোনো backend বা ব্যক্তিগত তথ্য সংগ্রহ নেই।
 
@@ -30,3 +30,6 @@ Adapted from [Proposal Website Using AI](https://github.com/istahmedrohit11/Prop
 
 ## Version 2.8
 মূল পেজে পৃথক Catch me! game target যোগ করা হয়েছে। ১০০ ms response interval, ০.৪২ interpolation factor, সীমাহীন proximity movement ও তাৎক্ষণিক pointerdown animation। Yes ও No স্থির এবং কার্যকর। Mocked DOM-এ ১২টি mouse/touch press-এর movement test সফল; live browser test করা হয়নি। Reduced-motion preference সম্মান করা হয়।
+
+## Version 2.9
+মূল invitation থেকে Catch me! সরানো হয়েছে। No-এর দৃশ্যমান label দ্রুত এবং সীমাহীনভাবে সরে; পুরো outlined No area একটি কার্যকর decline button। Mocked DOM-এ ১২টি ধারাবাহিক movement ও decline click সফল হয়েছে। বাস্তব browser-এ এই সংস্করণের end-to-end test হয়নি।
