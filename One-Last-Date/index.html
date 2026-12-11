@@ -10,11 +10,19 @@ const $=id=>document.getElementById(id),form=$('form'),input=$('name'),question=
 let person='',played=false,timer=0,traveling=false;
 function home(){clearTimeout(timer);timer=0;traveling=false;no.style.transform='translate3d(0px,0px,0px)';}
 function reset(){home();played=false}
+// Phase 03: use the rendered button rectangle, not its center.
+const PROXIMITY_PX=100;
+function pointerProximity(rect,x,y){
+ const dx=Math.max(rect.left-x,0,x-rect.right);
+ const dy=Math.max(rect.top-y,0,y-rect.bottom);
+ const distance=Math.hypot(dx,dy);
+ return {distance,inside:distance===0,near:distance>0&&distance<=PROXIMITY_PX};
+}
 function move(e){
- if(question.hidden||result.open||played||reduced.matches||e.pointerType==='touch'||e.buttons||document.activeElement===no)return;
+ if(question.hidden||result.open||played||reduced.matches||(e.pointerType!=='mouse'&&e.pointerType!=='pen')||e.isPrimary===false||e.buttons||document.activeElement===no)return;
  const b=no.getBoundingClientRect(),px=e.clientX,py=e.clientY;
- const edge=Math.hypot(Math.max(b.left-px,0,px-b.right),Math.max(b.top-py,0,py-b.bottom));
- if(edge>80||edge===0)return;
+ const proximity=pointerProximity(b,px,py);
+ if(!proximity.near)return;
  const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
  const pad=16,maxX=w-b.width-pad,maxY=h-b.height-pad;
  if(maxX<pad||maxY<pad)return;
@@ -26,7 +34,7 @@ function move(e){
  no.style.transform='translate3d('+(nx-b.left)+'px,'+(ny-b.top)+'px,0px)';
  timer=setTimeout(home,700);
 }
-document.addEventListener('pointermove',move,{passive:true});
+document.addEventListener('pointermove',move,{passive:true,capture:true});
 no.addEventListener('focus',()=>{played=true;home()});
 no.addEventListener('pointerdown',()=>{played=true});
 window.addEventListener('resize',home);window.addEventListener('scroll',home,{passive:true});
