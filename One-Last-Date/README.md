@@ -1,0 +1,23 @@
+# One Last Date 2.5
+
+## কেন এই প্রজেক্ট?
+HTML, CSS ও JavaScript ব্যবহার করে একটি ছোট interactive frontend experiment তৈরি করা হয়েছে। এটি personalized New Year's Eve invitation এবং একটি আলাদা runaway-button game-এর সমন্বয়।
+
+## কীভাবে কাজ করে?
+- নাম দিয়ে invitation খোলা যায়। Yes ও No দুটোই কার্যকর।
+- মূল পেজের No বাটনে সীমিত playful movement; আলাদা game-এ ধারাবাহিক X/Y movement।
+- উভয় পেজ একই requestAnimationFrame animation engine ব্যবহার করে। Desktop pointer এবং mobile touch support, screen boundary এবং reduced-motion preference বিবেচনা করা হয়েছে।
+- Dark purple, rose gold ও champagne theme। কোনো backend বা ব্যক্তিগত তথ্য সংগ্রহ নেই।
+
+## Local setup
+index.html ব্রাউজারে খুলুন। প্রয়োজনে এই ফোল্ডারে `python -m http.server 8000` চালিয়ে http://localhost:8000 খুলুন। game.html থেকে game mode চালু হবে।
+
+## Live demo
+- [Invitation](https://one-last-date-31.vercel.app/)
+- [Runaway Button Game](https://one-last-date-31.vercel.app/game.html)
+
+## পরীক্ষা ও সীমাবদ্ধতা
+স্থানীয় Chromium-এ DOM injection দিয়ে desktop movement, keyboard decline, game-এ ছয়টি ধারাবাহিক movement এবং mobile touch emulation পরীক্ষা সফল হয়েছে। বাস্তব মোবাইল বা লাইভ URL-এ end-to-end test করা হয়নি। Game route-এর স্থানীয় পরীক্ষায় game mode condition চালু করা হয়েছিল। GitHub Pages আলাদা করে সক্রিয় করতে হবে।
+
+## Source and license
+Adapted from [Proposal Website Using AI](https://github.com/istahmedrohit11/Proposal-Website-Using-AI--3-). Original LICENSE retained. See LICENSE.
