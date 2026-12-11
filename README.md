@@ -18,7 +18,6 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 | [AI Job Salary Analysis](./AI-Job-Salary-Analysis/) | Academic group research on salary patterns and exploratory data analysis | Python, Pandas, NumPy, Matplotlib, Seaborn | [Research Findings](./AI-Job-Salary-Analysis/) |
 | [ESP32 Smart Home Automation](./ESP32-Smart-Home-Automation/) | CSE 3102 academic group prototype · বৃষ্টি ও পানি শনাক্তকরণভিত্তিক অটোমেশন | ESP32, Embedded Systems, IoT | [Project Documentation](./ESP32-Smart-Home-Automation/) |
 | [AME-UniPrior — Low-Light Face Detection](./Low-Light-Face-Detection/) | UniPrior-inspired reproduction and proposed adaptive multi-enhancer extension | Python, PyTorch, DSFD, Google Colab | [Research Documentation](./Low-Light-Face-Detection/) |
-
 | [One Last Date](./One-Last-Date/) | Interactive invitation and runaway-button game · ফ্রন্টএন্ড অ্যানিমেশন | HTML, CSS, JavaScript | [Live Demo](https://one-last-date-31.vercel.app/) |
 
 ## Explore each project / বিস্তারিত দেখুন
