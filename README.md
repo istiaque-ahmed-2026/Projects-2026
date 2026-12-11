@@ -18,7 +18,6 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 | [AI Job Salary Analysis](./AI-Job-Salary-Analysis/) | Academic group research on salary patterns and exploratory data analysis | Python, Pandas, NumPy, Matplotlib, Seaborn | [Research Findings](./AI-Job-Salary-Analysis/) |
 | [ESP32 Smart Home Automation](./ESP32-Smart-Home-Automation/) | CSE 3102 academic group prototype · বৃষ্টি ও পানি শনাক্তকরণভিত্তিক অটোমেশন | ESP32, Embedded Systems, IoT | [Project Documentation](./ESP32-Smart-Home-Automation/) |
 | [AME-UniPrior — Low-Light Face Detection](./Low-Light-Face-Detection/) | UniPrior-inspired reproduction and proposed adaptive multi-enhancer extension | Python, PyTorch, DSFD, Google Colab | [Research Documentation](./Low-Light-Face-Detection/) |
-| [One Last Date](./One-Last-Date/) | Interactive invitation and runaway-button game · ফ্রন্টএন্ড অ্যানিমেশন | HTML, CSS, JavaScript | [Live Demo](https://one-last-date-31.vercel.app/) |
 
 ## Explore each project / বিস্তারিত দেখুন
 
@@ -32,7 +31,6 @@ A portfolio of practical software, web applications and experiments by [Istiaque
 - **ESP32 Smart Home Automation:** CSE 3102 group prototype, documented from academic presentation reviews. Original firmware and demonstration video are unavailable; proposed extensions are not verified.
 - **AME-UniPrior — Low-Light Face Detection:** Paper-inspired academic experiment; [corrected original notebook](https://github.com/istiaque-ahmed-2026/Projects-2026/blob/main/Low-Light-Face-Detection/notebooks/AME_UniPrior_DarkFace.ipynb) archived. Student reports improved mAP; exact result and independent reproduction pending.
 
-- **One Last Date:** Personalized invitation, playful pointer animation and separate unlimited runaway-button game; see project documentation.
 
 Open the project README for features, setup instructions and limitations. Published demos use browser-local or session-memory data rather than a shared cloud database; CraftCycle runs Java Swing via CheerpJ. Campus Connect's demo roles are not production authentication.
 
