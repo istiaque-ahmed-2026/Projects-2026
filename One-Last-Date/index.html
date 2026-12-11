@@ -10,8 +10,8 @@ const $=id=>document.getElementById(id),form=$('form'),input=$('name'),question=
 // Phase 06: a short, one-time transition; never delay an answer repeatedly.
 const RETURN_AFTER_MS=300;
 let person='',played=false,timer=0;
-function home(){clearTimeout(timer);timer=0;no.style.transform='translate3d(0px,0px,0px)';}
-function reset(){home();played=false}
+function home(){clearTimeout(timer);timer=0;no.style.removeProperty('transition');no.style.transform='translate3d(0px,0px,0px)';}
+function reset(){home();played=false;pressingNo=false}
 // Phase 03: use the rendered button rectangle, not its center.
 const PROXIMITY_PX=100;
 function pointerProximity(rect,x,y){
@@ -65,14 +65,27 @@ function move(e){
  timer=setTimeout(home,RETURN_AFTER_MS);
 }
 document.addEventListener('pointermove',move,{passive:true,capture:true});
-no.addEventListener('focus',()=>{played=true;home()});
-no.addEventListener('pointerdown',()=>{played=true});
+// Phase 07: keep the real button under a pressed pointer until activation.
+let pressingNo=false;
+function freezeForPress(){
+ played=true;pressingNo=true;
+ clearTimeout(timer);timer=0;
+ const transform=window.getComputedStyle(no).transform;
+ no.style.transition='none';no.style.transform=transform==='none'?'translate3d(0px,0px,0px)':transform;
+}
+no.addEventListener('pointerdown',freezeForPress);
+no.addEventListener('focus',()=>{played=true;if(!pressingNo)home()});
+window.addEventListener('pointerup',()=>{pressingNo=false});
+window.addEventListener('pointercancel',()=>{pressingNo=false;home()});
+document.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'&&!question.hidden&&!no.contains(e.target)){played=true;home()}
+},{capture:true,passive:true});
 window.addEventListener('resize',home);window.addEventListener('scroll',home,{passive:true});
 if(window.visualViewport){window.visualViewport.addEventListener('resize',home);window.visualViewport.addEventListener('scroll',home,{passive:true});}
 reduced.addEventListener('change',home);
 form.addEventListener('submit',e=>{e.preventDefault();person=input.value.trim();if(!person){input.setCustomValidity('Please enter your name.');input.reportValidity();return}$('title').textContent=person+', will you be my date on December 31st?';form.hidden=true;question.hidden=false;reset()});
 input.addEventListener('input',()=>input.setCustomValidity(''));
 $('back').addEventListener('click',()=>{reset();question.hidden=true;form.hidden=false;input.focus()});
-function respond(yes){played=true;home();$('message').textContent=yes?'A little celebration!':'No worries, '+person+'.';result.showModal()}
+function respond(yes){played=true;pressingNo=false;home();$('message').textContent=yes?'A little celebration!':'No worries, '+person+'.';result.showModal()}
 $('yes').addEventListener('click',()=>respond(true));no.addEventListener('click',()=>respond(false));
 </script></body></html>
