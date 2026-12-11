@@ -4,7 +4,7 @@
 
 .answers{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px 0 5px;min-height:106px}.answers button{min-width:124px}.no-slot{display:grid;place-items:center;min-width:168px;min-height:100px}@media(max-width:380px){.answers{gap:2px}.no-slot{min-width:152px}}
 #no{position:relative;z-index:5;white-space:nowrap;touch-action:manipulation;transition:transform 120ms cubic-bezier(.2,.7,.3,1)}.card{overflow:visible}@media(prefers-reduced-motion:reduce){#no{transition:none!important}}
-</style></head><body><main class="card" id="invite"><div class="eyebrow">DECEMBER 31 · NEW YEAR'S EVE</div><div class="date">31</div><div class="month">DEC</div><form id="form"><h1>A little question.</h1><p>Enter your name to open the invitation.</p><label for="name">Your name</label><input id="name" maxlength="50" required autocomplete="given-name" placeholder="Type your name"><button class="primary next">Open invitation →</button></form><section id="question" hidden><h1 id="title"></h1><p>One little plan before the new year begins.</p><div class="answers"><button class="primary" id="yes" type="button">Yes!</button><div class="no-slot" id="noSlot"><button class="secondary" id="no" type="button">No, thanks</button></div></div><p class="hint">Both answers are welcome.</p><button class="back" id="back">← Change name</button></section><div class="version">VERSION 3.1</div></main><dialog id="result"><h2 id="message"></h2><p>Happy New Year!</p><form method="dialog"><button class="primary">Close</button></form></dialog><script>
+</style></head><body><main class="card" id="invite"><div class="eyebrow">DECEMBER 31 · NEW YEAR'S EVE</div><div class="date">31</div><div class="month">DEC</div><form id="form"><h1>A little question.</h1><p>Enter your name to open the invitation.</p><label for="name">Your name</label><input id="name" maxlength="50" required autocomplete="given-name" placeholder="Type your name"><button class="primary next">Open invitation →</button></form><section id="question" aria-labelledby="title" hidden><h1 id="title" tabindex="-1"></h1><p>One little plan before the new year begins.</p><div class="answers"><button class="primary" id="yes" type="button">Yes!</button><div class="no-slot" id="noSlot"><button class="secondary" id="no" type="button">No, thanks</button></div></div><p class="hint">Both answers are welcome.</p><button class="back" id="back" type="button">← Change name</button></section><div class="version">VERSION 3.1</div></main><dialog id="result" aria-labelledby="message" aria-describedby="resultGreeting"><h2 id="message"></h2><p id="resultGreeting">Happy New Year!</p><form method="dialog"><button class="primary" autofocus>Close</button></form></dialog><script>
 'use strict';
 const $=id=>document.getElementById(id),form=$('form'),input=$('name'),question=$('question'),result=$('result'),no=$('no'),slot=$('noSlot'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 // Phase 06: a short, one-time transition; never delay an answer repeatedly.
@@ -75,17 +75,21 @@ function freezeForPress(){
 }
 no.addEventListener('pointerdown',freezeForPress);
 no.addEventListener('focus',()=>{played=true;if(!pressingNo)home()});
-window.addEventListener('pointerup',()=>{pressingNo=false});
+window.addEventListener('pointerup',e=>{pressingNo=false;if(!no.contains(e.target))home()});
 window.addEventListener('pointercancel',()=>{pressingNo=false;home()});
+window.addEventListener('blur',()=>{pressingNo=false;home()});
 document.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'&&!question.hidden&&!no.contains(e.target)){played=true;home()}
 },{capture:true,passive:true});
 window.addEventListener('resize',home);window.addEventListener('scroll',home,{passive:true});
 if(window.visualViewport){window.visualViewport.addEventListener('resize',home);window.visualViewport.addEventListener('scroll',home,{passive:true});}
 reduced.addEventListener('change',home);
-form.addEventListener('submit',e=>{e.preventDefault();person=input.value.trim();if(!person){input.setCustomValidity('Please enter your name.');input.reportValidity();return}$('title').textContent=person+', will you be my date on December 31st?';form.hidden=true;question.hidden=false;reset()});
+form.addEventListener('submit',e=>{e.preventDefault();person=input.value.trim();if(!person){input.setCustomValidity('Please enter your name.');input.reportValidity();return}$('title').textContent=person+', will you be my date on December 31st?';form.hidden=true;question.hidden=false;reset();$('title').focus()});
 input.addEventListener('input',()=>input.setCustomValidity(''));
 $('back').addEventListener('click',()=>{reset();question.hidden=true;form.hidden=false;input.focus()});
-function respond(yes){played=true;pressingNo=false;home();$('message').textContent=yes?'A little celebration!':'No worries, '+person+'.';result.showModal()}
+// Phase 08: independent, accessible answers and predictable dialog focus.
+let lastAnswer=null;
+function respond(yes){if(question.hidden||result.open)return;lastAnswer=yes?$('yes'):no;played=true;pressingNo=false;home();$('message').textContent=yes?'A little celebration!':'No worries, '+person+'.';result.showModal()}
+result.addEventListener('close',()=>{if(!question.hidden&&lastAnswer)lastAnswer.focus();lastAnswer=null});
 $('yes').addEventListener('click',()=>respond(true));no.addEventListener('click',()=>respond(false));
 </script></body></html>
